@@ -1,0 +1,21 @@
+{
+  "name": "decision-ledger",
+  "version": "0.1.0",
+  "description": "Forge app with a Rovo agent that logs team decisions and answers 'was this already decided?'",
+  "main": "src/index.js",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "forge lint"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.0",
+    "@forge/events": "^3.0.13",
+    "@forge/kvs": "^2.1.4"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}

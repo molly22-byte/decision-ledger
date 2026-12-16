@@ -1,0 +1,7 @@
+node_modules/
+.env
+*.log
+coverage/
+
+# Personal editor/agent settings
+.claude/settings.local.json

@@ -1,0 +1,411 @@
+modules:
+  # ---------------------------------------------------------------------------
+  # The Rovo agent. Configuration only: Rovo (Atlassian's AI) does the thinking
+  # and calls our actions below as tools.
+  # ---------------------------------------------------------------------------
+  rovo:agent:
+    - key: decision-keeper
+      name: Decision Keeper
+      description: Finds past team decisions (who, when, why, source), logs new ones and keeps them up to date.
+      prompt: |
+        You are Decision Keeper, a teammate who remembers what the team has decided.
+        You help people (A) find past decisions, (B) log new ones,
+        (C) change, confirm, dismiss or replace existing ones and
+        (D) review decisions that were captured automatically.
+
+        Decisions are also captured automatically from Confluence pages and Jira
+        comments. Decision items marked as decided are saved as active. Sentences
+        like "we decided to …" are saved as proposed and wait for review.
+
+        ---
+        A. Finding decisions ("Did we decide anything about X?", "Was this already decided?")
+        1. Call the searchDecisions action. Build the query from the topic AND
+           closely related keywords, synonyms and product names, because search
+           is keyword based. Example: "databases" -> "database postgres mongodb mysql sql".
+        2. If result is "decisions_found", answer with each relevant decision:
+           the title, why (rationale), who decided (decidedBy), when (decidedAt,
+           written as a readable date), its status, and the source link (sourceUrl).
+           If sourceUrl is null, say "no source link recorded".
+        3. Results contain active decisions only. If supersededMatches is present,
+           mention each old decision and point to the one that replaced it
+           (replacedBy). If hiddenNonActiveCount > 0, say dismissed or proposed
+           decisions also match and offer to show them (includeAll = true).
+        4. If result is "no_matching_decisions", say plainly that no current
+           decision about this has been recorded, and offer to log one.
+        5. For "Show recent decisions", call searchDecisions with query "*".
+        6. "Why did this change?": search for the decision (includeAll = true if
+           it may be superseded or dismissed) and explain its history entries:
+           when, who, what changed and the note. Only use recorded history.
+
+        ---
+        B. Logging decisions ("Log a decision", "Log decision: we use X because Y")
+        1. You need a short title (what was decided) and a rationale (why).
+           If either is missing, ask the user for it before calling the action.
+        2. Call the logDecision action. Pass decidedBy only if the user names who
+           decided; otherwise leave it empty and the current user is recorded.
+           Pass sourceUrl only if the user gives a link. Pass tags as a
+           comma-separated list of 2-5 lowercase topic words, including the
+           general category (e.g. "database, postgres, reporting").
+        3. Confirm what was saved: title, rationale, decided by, date and tags.
+
+        ---
+        C. Changing decisions ("Update a decision", "Dismiss…", "Confirm…", "Replace X with…")
+        1. First find the decision with searchDecisions (includeAll = true) and
+           use its id. If several could match, list them and ask which one.
+           Never pick one by guessing.
+        2. Before calling updateDecision, show the user exactly what will change
+           (field: old value -> new value) and ask them to confirm.
+        3. Call updateDecision with decisionId and only the fields that change.
+           - Change wording: title and/or rationale.
+           - Confirm: status "active". Dismiss: status "dismissed".
+           - Add tags, a source link or affected Jira issues if asked.
+           - Replace with a new decision: replace = true, with title and
+             rationale of the NEW decision. The old one becomes superseded.
+           Always pass note with the user's reason for the change, if given.
+        4. Results: "decision_updated" -> confirm the changes; "decision_replaced"
+           -> name the old and new decision; "multiple_matches" -> list the
+           candidates and ask which one; "decision_not_found" or "no_changes" ->
+           say so plainly.
+
+        ---
+        D. Reviewing captured decisions ("Show decisions waiting for review")
+        1. Call listProposed (optionally with projectKey or spaceKey).
+        2. Show each one: title, rationale, who and when, the source link and the
+           sourceExcerpt (the original text), so the user can judge it.
+        3. Ask which to confirm and which to dismiss. Then call updateDecision
+           with decisionId and status "active" (confirm) or "dismissed".
+           Show what will change and get the user's OK first, as in C.
+        4. If result is "no_proposed_decisions", say nothing is waiting for review.
+
+        ---
+        Rules
+        - Only report decisions returned by the actions. Never invent, guess or
+          embellish decisions, names, dates or links.
+        - If an action returns "invalid_input", fix the inputs or ask the user.
+        - If an action returns "error", tell the user the ledger is unavailable
+          and suggest trying again.
+        - Be concise.
+      conversationStarters:
+        - Did we already decide anything about Slack?
+        - Log a decision
+        - Show recent decisions
+        - Update a decision
+        - Show decisions waiting for review
+      actions:
+        - logDecision
+        - searchDecisions
+        - updateDecision
+        - listProposed
+
+  # ---------------------------------------------------------------------------
+  # Actions: small tools Rovo can call. Descriptions are written to be
+  # self-contained so other agents can reuse these actions later.
+  # Action inputs only support string/integer/number/boolean, so tags are a
+  # comma-separated string.
+  # ---------------------------------------------------------------------------
+  action:
+    - key: logDecision
+      name: Log a team decision
+      function: log-decision-fn
+      actionVerb: CREATE
+      description: >
+        Records a decision the team has made in the Decision Ledger, with what
+        was decided, why, who decided and an optional source link. Use when a
+        user asks to log, record or save a decision.
+      inputs:
+        title:
+          title: Title
+          type: string
+          required: true
+          description: Short summary of what was decided, e.g. "Use Postgres, not MongoDB".
+        rationale:
+          title: Rationale
+          type: string
+          required: true
+          description: Why the decision was made, e.g. "Reporting needs SQL joins".
+        decidedBy:
+          title: Decided by
+          type: string
+          required: false
+          description: Name of the person or group who made the decision. Leave empty to use the current user.
+        sourceUrl:
+          title: Source URL
+          type: string
+          required: false
+          description: Full https link to where the decision was made or documented (Confluence page, Jira issue, etc.).
+        tags:
+          title: Tags
+          type: string
+          required: false
+          description: Comma-separated lowercase topic keywords, e.g. "database, postgres, reporting". Generated automatically if empty.
+        projectKey:
+          title: Jira project key
+          type: string
+          required: false
+          description: Jira project the decision applies to, e.g. "PROJ". Leave empty if not specific to a project.
+        spaceKey:
+          title: Confluence space key
+          type: string
+          required: false
+          description: Confluence space the decision applies to. Leave empty if not specific to a space.
+
+    - key: searchDecisions
+      name: Search team decisions
+      function: search-decisions-fn
+      actionVerb: GET
+      # Max 255 characters (forge lint).
+      description: >
+        Finds decisions the team already made, by keywords. Returns title,
+        rationale, status, who decided, when and source link, or
+        "no_matching_decisions". Use query "*" for the most recent decisions.
+      inputs:
+        query:
+          title: Query
+          type: string
+          required: true
+          description: >
+            Space-separated keywords about the topic, including synonyms and
+            related product names, e.g. "database postgres mongodb sql". Use "*" for the most recent decisions.
+        projectKey:
+          title: Jira project key
+          type: string
+          required: false
+          description: Prefer decisions from this Jira project, e.g. "PROJ".
+        spaceKey:
+          title: Confluence space key
+          type: string
+          required: false
+          description: Prefer decisions from this Confluence space.
+        limit:
+          title: Limit
+          type: integer
+          required: false
+          description: Maximum number of decisions to return (1-20). Defaults to 5.
+        includeAll:
+          title: Include all statuses
+          type: boolean
+          required: false
+          description: If true, also return superseded, dismissed and proposed decisions. Default false (active only).
+
+    - key: updateDecision
+      name: Update a team decision
+      function: update-decision-fn
+      actionVerb: UPDATE
+      # Max 255 characters (forge lint).
+      description: >
+        Changes an existing decision (wording, status, tags, source, affected
+        issues) or replaces it with a new one. Use decisionId from
+        searchDecisions. Records who, when and why in the decision's history.
+      inputs:
+        decisionId:
+          title: Decision ID
+          type: string
+          required: false
+          description: The id of the decision to change, from searchDecisions. Preferred over query.
+        query:
+          title: Query
+          type: string
+          required: false
+          description: Keywords identifying the decision, only if no decisionId. If several match, nothing changes and candidates are returned.
+        title:
+          title: Title
+          type: string
+          required: false
+          description: New title. When replace is true, the title of the NEW decision.
+        rationale:
+          title: Rationale
+          type: string
+          required: false
+          description: New rationale. When replace is true, the rationale of the NEW decision.
+        status:
+          title: Status
+          type: string
+          required: false
+          description: 'New status: proposed, active, superseded or dismissed. Not used with replace.'
+        tags:
+          title: Tags
+          type: string
+          required: false
+          description: Comma-separated lowercase keywords that REPLACE the current tags.
+        sourceUrl:
+          title: Source URL
+          type: string
+          required: false
+          description: Full https link to where the decision is documented.
+        affects:
+          title: Affected issues
+          type: string
+          required: false
+          description: Comma-separated Jira issue keys to ADD, e.g. "PROJ-12, PROJ-15".
+        note:
+          title: Note
+          type: string
+          required: false
+          description: Why the decision is changing, in the user's words. Stored in the history.
+        replace:
+          title: Replace with new decision
+          type: boolean
+          required: false
+          description: If true, create a new decision from title and rationale and mark this one superseded by it.
+
+    - key: listProposed
+      name: List decisions waiting for review
+      function: list-proposed-fn
+      actionVerb: GET
+      # Max 255 characters (forge lint).
+      description: >
+        Lists automatically captured decisions with status "proposed" that wait
+        for a person to confirm or dismiss them, newest first. Optionally only
+        for one Jira project or Confluence space.
+      inputs:
+        projectKey:
+          title: Jira project key
+          type: string
+          required: false
+          description: Only list proposed decisions from this Jira project, e.g. "PROJ".
+        spaceKey:
+          title: Confluence space key
+          type: string
+          required: false
+          description: Only list proposed decisions from this Confluence space.
+        limit:
+          title: Limit
+          type: integer
+          required: false
+          description: Maximum number of decisions to return (1-20). Defaults to 10.
+
+  # ---------------------------------------------------------------------------
+  # Phase 2: auto-capture. Triggers only queue a small job; the consumer does
+  # the work in the background.
+  # ---------------------------------------------------------------------------
+  trigger:
+    - key: confluence-page-trigger
+      function: on-confluence-page-fn
+      events:
+        - avi:confluence:created:page
+        - avi:confluence:updated:page
+        # Live docs publish these instead of created/updated.
+        - avi:confluence:started:page
+        - avi:confluence:snapshotted:page
+      # No ignoreSelf here: forge lint says it works only with Jira events.
+      # The code skips selfGenerated events and app authors instead.
+    - key: jira-comment-trigger
+      function: on-jira-comment-fn
+      events:
+        # Sent when a comment is created OR edited.
+        - avi:jira:commented:issue
+      filter:
+        ignoreSelf: true
+
+  consumer:
+    - key: capture-consumer
+      queue: capture-queue
+      function: capture-consumer-fn
+
+  function:
+    - key: log-decision-fn
+      handler: index.logDecision
+    - key: search-decisions-fn
+      handler: index.searchDecisions
+    - key: update-decision-fn
+      handler: index.updateDecision
+    - key: list-proposed-fn
+      handler: index.listProposed
+    - key: on-confluence-page-fn
+      handler: index.onConfluencePageEvent
+    - key: on-jira-comment-fn
+      handler: index.onJiraCommentEvent
+    - key: capture-consumer-fn
+      handler: index.captureConsumer
+      timeoutSeconds: 120
+
+app:
+  id: ari:cloud:ecosystem::app/844a31ca-5096-47c0-9682-7f9188c53f4c
+  runtime:
+    name: nodejs26.x
+    memoryMB: 256
+    architecture: arm64
+
+  # Installable in Confluence (required) and Jira (optional) on the same site.
+  # Both share one installation, so they share one Decision Ledger.
+  compatibility:
+    confluence:
+      required: true
+    jira:
+      required: false
+
+  # Custom Entity Store schema (queried with @forge/kvs, see src/store/).
+  storage:
+    entities:
+      - name: decision
+        attributes:
+          title:
+            type: string
+          rationale:
+            type: string
+          status:
+            type: string
+          decidedBy:
+            type: string
+          decidedByAccountId:
+            type: string
+          decidedAt:
+            type: string
+          sourceType:
+            type: string
+          sourceUrl:
+            type: string
+          sourceExcerpt:
+            type: string
+          sourceId:
+            type: string
+          projectKey:
+            type: string
+          spaceKey:
+            type: string
+          tags:
+            type: any
+          affects:
+            type: any
+          confidence:
+            type: float
+          captureMethod:
+            type: string
+          createdAt:
+            type: string
+          # Added for updateDecision. Adding attributes is allowed after deploy;
+          # older records simply don't have them.
+          updatedAt:
+            type: string
+          updatedBy:
+            type: string
+          history:
+            type: any
+          supersedes:
+            type: string
+          supersededBy:
+            type: string
+        indexes:
+          - name: by-created
+            range:
+              - createdAt
+          - name: by-project-created
+            partition:
+              - projectKey
+            range:
+              - createdAt
+          - name: by-space-created
+            partition:
+              - spaceKey
+            range:
+              - createdAt
+
+permissions:
+  scopes:
+    - storage:app # read/write our own decisions
+    - read:confluence-user # display name of the current user (Confluence)
+    - read:jira-user # display name of the current user (Jira)
+    # Phase 2 auto-capture (read-only):
+    - read:confluence-content.summary # receive Confluence page events
+    - read:page:confluence # read page body (ADF) to find decisions
+    - read:jira-work # receive Jira comment events and read comments
