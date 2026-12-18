@@ -12,6 +12,7 @@ people in Jira when new work conflicts with a past decision.
 
 New to the project? Start with **[docs/phase-3-report.md](docs/phase-3-report.md)**: what was built,
 the test results and the demo script.
+Picking up the work? See **[docs/NEXT_STEPS.md](docs/NEXT_STEPS.md)**.
 
 **How it works.** We don't build our own AI. Rovo is the brain. This app gives Rovo:
 
