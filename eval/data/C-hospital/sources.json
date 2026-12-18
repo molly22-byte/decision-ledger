@@ -1,0 +1,2073 @@
+{
+  "project": {
+    "key": "C",
+    "name": "Riverside hospital outpatient appointment booking (healthcare, fictional)",
+    "jiraProject": "APPT",
+    "space": "APPT",
+    "site": "https://riverside-health.example.net"
+  },
+  "people": {
+    "nadia": {
+      "accountId": "c-acc-nadia",
+      "displayName": "Nadia Haddad"
+    },
+    "owen": {
+      "accountId": "c-acc-owen",
+      "displayName": "Owen Price"
+    },
+    "grace": {
+      "accountId": "c-acc-grace",
+      "displayName": "Grace Liu"
+    },
+    "farah": {
+      "accountId": "c-acc-farah",
+      "displayName": "Farah Siddiqui"
+    },
+    "ben": {
+      "accountId": "c-acc-ben",
+      "displayName": "Ben Foster"
+    },
+    "elena": {
+      "accountId": "c-acc-elena",
+      "displayName": "Elena Petrova"
+    }
+  },
+  "sources": [
+    {
+      "key": "C-S01",
+      "version": 1,
+      "type": "confluence-page",
+      "id": "551001",
+      "title": "Project kickoff – online booking",
+      "spaceKey": "APPT",
+      "author": {
+        "accountId": "c-acc-owen",
+        "displayName": "Owen Price"
+      },
+      "date": "2026-07-06T13:00:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 1
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Online booking – project kickoff"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Attendees: Nadia, Owen, Grace, Farah, Ben, Elena. Notes: Owen."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Welcome everyone, especially Elena who joined from the council digital team last week. The board approved the business case in June; "
+              },
+              {
+                "type": "text",
+                "text": "the short version is that 31% of calls to the booking line are simple bookings or changes that patients could do themselves."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Background"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "In 2019 the trust decided to use paper letters for all outpatient bookings, which is exactly what we're replacing. "
+              },
+              {
+                "type": "text",
+                "text": "Letters arrive after the appointment about 4% of the time (!)."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "How far ahead can people book"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Farah explained that clinic templates are only published 8 weeks out, anything beyond that gets moved around constantly."
+              }
+            ]
+          },
+          {
+            "type": "decisionList",
+            "attrs": {
+              "localId": "dl-0001"
+            },
+            "content": [
+              {
+                "type": "decisionItem",
+                "attrs": {
+                  "localId": "c-s01-window",
+                  "state": "DECIDED"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Patients can book online up to 8 weeks ahead (Farah's call) because clinic templates are only published 8 weeks out."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Reminders"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The 7-day reminder letters are mostly ignored – Farah's DNA numbers show no difference with or without them. "
+              },
+              {
+                "type": "text",
+                "text": "We agreed to send SMS reminders 48 hours before each appointment because the old 7-day letters were ignored."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Scope questions"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Have we agreed to include GP referrals in phase 1? Nadia thinks they need a separate triage step first."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Elena floated a chatbot for booking; nobody wanted to own it and we moved on."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "C-J01",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "30101",
+      "issueKey": "APPT-12",
+      "author": {
+        "accountId": "c-acc-ben",
+        "displayName": "Ben Foster"
+      },
+      "date": "2026-07-08T10:00:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Login options for patients, from an IG point of view:"
+              }
+            ]
+          },
+          {
+            "type": "bulletList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Username + password – familiar, but resets are the #1 helpdesk ticket for the existing results portal"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "One-time code by SMS – no passwords to forget, phone number already on the patient record"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Regional digital identity service – best assurance, 6+ month onboarding"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Should we wait for the regional identity service? I'd rather not, but it's the \"proper\" answer."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "C-J02",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "30102",
+      "issueKey": "APPT-12",
+      "author": {
+        "accountId": "c-acc-grace",
+        "displayName": "Grace Liu"
+      },
+      "date": "2026-07-10T15:30:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "ok then, patients sign in with a one-time code sent by SMS – no passwords, half our callers can't remember the ones they have. "
+              },
+              {
+                "type": "text",
+                "text": "Ben is fine with it as long as codes expire in 10 minutes. I'll spike the SMS gateway integration next sprint."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "C-S02",
+      "version": 1,
+      "type": "confluence-page",
+      "id": "551040",
+      "title": "Booking rules workshop – 14 Jul",
+      "spaceKey": "APPT",
+      "author": {
+        "accountId": "c-acc-farah",
+        "displayName": "Farah Siddiqui"
+      },
+      "date": "2026-07-14T16:00:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 1
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Booking rules workshop – 14 Jul"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "With: Farah, Nadia, Elena, Owen, and two receptionists from the Dermatology desk (thank you both, super useful)."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Goal was to agree the rules the online system enforces, so receptionists aren't left fixing things by phone. "
+              },
+              {
+                "type": "text",
+                "text": "We went through the top 10 reasons patients call the booking line. Number one by far: \"I need to cancel / move my appointment\"."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Cancellations"
+              }
+            ]
+          },
+          {
+            "type": "decisionList",
+            "attrs": {
+              "localId": "dl-0002"
+            },
+            "content": [
+              {
+                "type": "decisionItem",
+                "attrs": {
+                  "localId": "c-s02-cancel",
+                  "state": "DECIDED"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Online cancellation is allowed up to 24 hours before the appointment."
+                  }
+                ]
+              },
+              {
+                "type": "decisionItem",
+                "attrs": {
+                  "localId": "c-s02-proxy",
+                  "state": "UNDECIDED"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Allow booking on behalf of a family member?"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Proxy booking needs IG input (consent, carers, under-16s). Ben to come back to us."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "What patients see"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Elena showed the slot picker. Nadia was firm on this one: we will not show individual clinician names on the public booking page, "
+              },
+              {
+                "type": "text",
+                "text": "because rotas change weekly and patients would book around specific doctors. The clinic name and the type of appointment are enough."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Side note: we agreed to disagree about whether the waiting room needs a third coffee machine. (It does.)"
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Actions"
+              }
+            ]
+          },
+          {
+            "type": "taskList",
+            "attrs": {
+              "localId": "tl-0003"
+            },
+            "content": [
+              {
+                "type": "taskItem",
+                "attrs": {
+                  "localId": "ti-0004",
+                  "state": "TODO"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Elena – update slot picker mock without names"
+                  }
+                ]
+              },
+              {
+                "type": "taskItem",
+                "attrs": {
+                  "localId": "ti-0005",
+                  "state": "TODO"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Ben – proxy booking IG view"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "C-J03",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "30120",
+      "issueKey": "APPT-20",
+      "author": {
+        "accountId": "c-acc-nadia",
+        "displayName": "Nadia Haddad"
+      },
+      "date": "2026-07-16T08:20:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Following up on the clinic list Owen sent round."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Decision: walk-in and urgent clinics stay out of online booking because triage has to happen in person."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Everything else on the list is fine from a clinical point of view."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "C-J04",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "30131",
+      "issueKey": "APPT-25",
+      "author": {
+        "accountId": "c-acc-grace",
+        "displayName": "Grace Liu"
+      },
+      "date": "2026-07-20T11:45:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Hosting: talked to infra and Ben."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "We've decided to host the booking service on the hospital's on-prem cluster since IG wants patient identifiers to stay inside our own network."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Infra can give us 3 VMs by end of month. Not exciting but it works."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "C-S03",
+      "version": 1,
+      "type": "confluence-page",
+      "id": "551077",
+      "title": "Integration design – PAS",
+      "spaceKey": "APPT",
+      "author": {
+        "accountId": "c-acc-grace",
+        "displayName": "Grace Liu"
+      },
+      "date": "2026-07-22T14:10:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 1
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Integration design – PAS"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "How the booking service gets slots from, and writes bookings to, the patient administration system (PAS)."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Options"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "attrs": {
+              "order": 1
+            },
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Direct read-only access to the PAS database – fastest to build, but the vendor won't support it and schema changes break us silently"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "The vendor's FHIR appointment API – slower, rate limited to 20 req/s, but supported and versioned"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Nightly export – no, slots go stale within the hour"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The vendor confirmed they will not support anyone reading their tables after the upgrade in October. "
+              },
+              {
+                "type": "text",
+                "text": "So the booking service talks to the PAS only through the FHIR appointment API – no direct database reads."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Suggestion (not agreed to yet): cache the slot list for 5 minutes to stay under the rate limit. Need to check with Farah whether 5 minutes of staleness is OK."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Endpoints we need"
+              }
+            ]
+          },
+          {
+            "type": "bulletList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "GET /Slot?schedule=…&status=free",
+                        "marks": [
+                          {
+                            "type": "code"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "POST /Appointment",
+                        "marks": [
+                          {
+                            "type": "code"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "PATCH /Appointment/{id}",
+                        "marks": [
+                          {
+                            "type": "code"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "C-J05",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "30140",
+      "issueKey": "APPT-30",
+      "author": {
+        "accountId": "c-acc-elena",
+        "displayName": "Elena Petrova"
+      },
+      "date": "2026-07-24T09:15:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Usability test round 1 done (8 participants, 3 using screen readers). Mostly positive!"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Proposal: let's agree to show the typical waiting time for each clinic on the landing page. Thoughts? People kept asking \"how long will I wait\"."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "C-S02",
+      "version": 2,
+      "type": "confluence-page",
+      "id": "551040",
+      "title": "Booking rules workshop – 14 Jul",
+      "spaceKey": "APPT",
+      "author": {
+        "accountId": "c-acc-farah",
+        "displayName": "Farah Siddiqui"
+      },
+      "date": "2026-07-28T09:00:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 1
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Booking rules workshop – 14 Jul"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "With: Farah, Nadia, Elena, Owen, and two receptionists from the Dermatology desk (thank you both, super useful)."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Goal was to agree the rules the online system enforces, so receptionists aren't left fixing things by phone. "
+              },
+              {
+                "type": "text",
+                "text": "We went through the top 10 reasons patients call the booking line. Number one by far: \"I need to cancel / move my appointment\"."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Cancellations"
+              }
+            ]
+          },
+          {
+            "type": "decisionList",
+            "attrs": {
+              "localId": "dl-0006"
+            },
+            "content": [
+              {
+                "type": "decisionItem",
+                "attrs": {
+                  "localId": "c-s02-cancel",
+                  "state": "DECIDED"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Online cancellation is allowed up to 24 hours before the appointment so that the slot can be offered to the waiting list."
+                  }
+                ]
+              },
+              {
+                "type": "decisionItem",
+                "attrs": {
+                  "localId": "c-s02-proxy",
+                  "state": "UNDECIDED"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Allow booking on behalf of a family member?"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Proxy booking needs IG input (consent, carers, under-16s). Ben to come back to us."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "What patients see"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Elena showed the slot picker. Nadia was firm on this one: we will not show individual clinician names on the public booking page, "
+              },
+              {
+                "type": "text",
+                "text": "because rotas change weekly and patients would book around specific doctors. The clinic name and the type of appointment are enough."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Side note: we agreed to disagree about whether the waiting room needs a third coffee machine. (It does.)"
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Actions"
+              }
+            ]
+          },
+          {
+            "type": "taskList",
+            "attrs": {
+              "localId": "tl-0007"
+            },
+            "content": [
+              {
+                "type": "taskItem",
+                "attrs": {
+                  "localId": "ti-0008",
+                  "state": "TODO"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Elena – update slot picker mock without names"
+                  }
+                ]
+              },
+              {
+                "type": "taskItem",
+                "attrs": {
+                  "localId": "ti-0009",
+                  "state": "TODO"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Ben – proxy booking IG view"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "C-J06",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "30152",
+      "issueKey": "APPT-33",
+      "author": {
+        "accountId": "c-acc-farah",
+        "displayName": "Farah Siddiqui"
+      },
+      "date": "2026-07-29T13:00:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Quick one: do we agree to send reminders on Sundays too? Monday clinics would otherwise get their 48h reminder on Saturday morning."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "C-J07",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "30160",
+      "issueKey": "APPT-30",
+      "author": {
+        "accountId": "c-acc-elena",
+        "displayName": "Elena Petrova"
+      },
+      "date": "2026-07-31T10:40:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Re Owen's question about the accessibility standard: fine – WCAG 2.2 AA it is as the accessibility target, the council contract requires it anyway and the screen reader users in round 1 found two real blockers. "
+              },
+              {
+                "type": "text",
+                "text": "I'll add the checks to the definition of done."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "C-S04",
+      "version": 1,
+      "type": "confluence-page",
+      "id": "551102",
+      "title": "Physiotherapy clinic templates",
+      "spaceKey": "APPT",
+      "author": {
+        "accountId": "c-acc-nadia",
+        "displayName": "Nadia Haddad"
+      },
+      "date": "2026-08-04T12:00:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 1
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Physiotherapy clinic templates"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Reviewed with the physio leads (Tom and Ana). Their main pain is overrunning clinics: by 11am they're typically 25 minutes behind."
+              }
+            ]
+          },
+          {
+            "type": "decisionList",
+            "attrs": {
+              "localId": "dl-0010"
+            },
+            "content": [
+              {
+                "type": "decisionItem",
+                "attrs": {
+                  "localId": "c-s04-physio",
+                  "state": "DECIDED"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Physiotherapy follow-up slots are 30 minutes, since 20-minute slots kept overrunning."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "New patient physio appointments stay at 45 minutes, no change."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "We haven't decided on slot length for dermatology yet – the consultants want to look at their own data first."
+              }
+            ]
+          },
+          {
+            "type": "panel",
+            "attrs": {
+              "panelType": "info"
+            },
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Templates take effect from the September rota. Farah's team will rebook anyone affected."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "C-J08",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "30171",
+      "issueKey": "APPT-41",
+      "author": {
+        "accountId": "c-acc-farah",
+        "displayName": "Farah Siddiqui"
+      },
+      "date": "2026-08-06T15:20:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Patient services view on did-not-attends, after this morning's huddle:"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Decision: after two missed appointments the patient gets a phone call from patient services."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Farah's team will make the calls, script is in the shared drive. "
+              },
+              {
+                "type": "mention",
+                "attrs": {
+                  "id": "acc-grace-liu",
+                  "text": "@Grace Liu"
+                }
+              },
+              {
+                "type": "text",
+                "text": " we need a report of who hit two DNAs each Monday."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "C-J09",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "30180",
+      "issueKey": "APPT-25",
+      "author": {
+        "accountId": "c-acc-ben",
+        "displayName": "Ben Foster"
+      },
+      "date": "2026-08-10T09:30:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Reviewed the logging config. Reminder that we agreed to keep hospital numbers out of application logs back at the June IG board, so the request logger has to mask the "
+              },
+              {
+                "type": "text",
+                "text": "patientId",
+                "marks": [
+                  {
+                    "type": "code"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " path parameter."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "C-S05",
+      "version": 1,
+      "type": "confluence-page",
+      "id": "551130",
+      "title": "Pilot plan",
+      "spaceKey": "APPT",
+      "author": {
+        "accountId": "c-acc-owen",
+        "displayName": "Owen Price"
+      },
+      "date": "2026-08-12T14:00:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 1
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Pilot plan"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "We looked at all 14 outpatient specialties against three criteria: template stability, volume of simple bookings, and how keen the clinical lead is."
+              }
+            ]
+          },
+          {
+            "type": "bulletList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Dermatology – stable templates, high volume, very keen"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Physiotherapy – new templates from September, high volume, keen"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Cardiology – complex pre-assessment, not yet"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "ENT – templates in flux until the new consultant starts"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Final: the pilot runs in Dermatology and Physiotherapy only, they have the cleanest templates and both leads volunteered."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Timeline"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "attrs": {
+              "order": 1
+            },
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Staff testing 1–14 Sep"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Pilot go-live 21 Sep"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Review at 6 weeks"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Comms to GPs: Owen to draft.",
+                "marks": [
+                  {
+                    "type": "em"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "C-J08",
+      "version": 2,
+      "type": "jira-comment",
+      "id": "30171",
+      "issueKey": "APPT-41",
+      "author": {
+        "accountId": "c-acc-farah",
+        "displayName": "Farah Siddiqui"
+      },
+      "date": "2026-08-14T08:40:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Patient services view on did-not-attends, after this morning's huddle:"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Decision: after two missed appointments the patient gets a phone call from patient services, because a call halved repeat no-shows in the 2025 audit (see APPT-58)."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Farah's team will make the calls, script is in the shared drive. "
+              },
+              {
+                "type": "mention",
+                "attrs": {
+                  "id": "acc-grace-liu",
+                  "text": "@Grace Liu"
+                }
+              },
+              {
+                "type": "text",
+                "text": " we need a report of who hit two DNAs each Monday."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "C-J10",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "30190",
+      "issueKey": "APPT-25",
+      "author": {
+        "accountId": "c-acc-owen",
+        "displayName": "Owen Price"
+      },
+      "date": "2026-08-18T11:10:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Update on hosting, sorry for the churn. Infra told us the on-prem cluster won't get the OS security patches until January – that blocks go-live."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Met with Ben and Grace this morning and we decided to move the booking service to the UK-region cloud tenancy instead of the on-prem cluster, because the cluster can't be patched in time and IG signed off the cloud DPIA."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "C-J11",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "30195",
+      "issueKey": "APPT-12",
+      "author": {
+        "accountId": "c-acc-ben",
+        "displayName": "Ben Foster"
+      },
+      "date": "2026-08-20T16:00:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "On proxy booking for carers: we haven't decided yet whether family members can book for someone else. I need a legal view on consent for adults first."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "C-S06",
+      "version": 1,
+      "type": "confluence-page",
+      "id": "551160",
+      "title": "Project board update – 25 Aug",
+      "spaceKey": "APPT",
+      "author": {
+        "accountId": "c-acc-owen",
+        "displayName": "Owen Price"
+      },
+      "date": "2026-08-25T10:00:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 1
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Project board update – 25 Aug"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Monthly update for the digital programme board. RAG: amber (hosting change, now resolved)."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Progress"
+              }
+            ]
+          },
+          {
+            "type": "bulletList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "SMS one-time code login built and pen-tested"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "FHIR integration: slots read OK, booking write in test"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Accessibility audit booked for 8 Sep"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Risks"
+              }
+            ]
+          },
+          {
+            "type": "bulletList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "PAS vendor upgrade in October may change the FHIR API version"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "SMS costs higher than planned if reminder volume grows"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Actions"
+              }
+            ]
+          },
+          {
+            "type": "taskList",
+            "attrs": {
+              "localId": "tl-0011"
+            },
+            "content": [
+              {
+                "type": "taskItem",
+                "attrs": {
+                  "localId": "ti-0012",
+                  "state": "TODO"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Ben – decide on the data retention period for booking logs by 30 Sep"
+                  }
+                ]
+              },
+              {
+                "type": "taskItem",
+                "attrs": {
+                  "localId": "ti-0013",
+                  "state": "TODO"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Owen – GP comms draft"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "C-S07",
+      "version": 1,
+      "type": "confluence-page",
+      "id": "551188",
+      "title": "Pilot week 1 review",
+      "spaceKey": "APPT",
+      "author": {
+        "accountId": "c-acc-farah",
+        "displayName": "Farah Siddiqui"
+      },
+      "date": "2026-09-01T15:30:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 1
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Pilot week 1 review (staff testing)"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Staff testing went better than expected. 212 test bookings, 9 bugs, none serious. Cake from Elena, which helped."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Reminder feedback"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Staff testers playing \"patients\" said 48 hours wasn't enough to rearrange transport or childcare. The patient panel said the same thing in July, we just didn't listen hard enough."
+              }
+            ]
+          },
+          {
+            "type": "decisionList",
+            "attrs": {
+              "localId": "dl-0014"
+            },
+            "content": [
+              {
+                "type": "decisionItem",
+                "attrs": {
+                  "localId": "c-s07-remind",
+                  "state": "DECIDED"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Reminders go out 72 hours and 24 hours before the appointment, replacing the single 48-hour SMS, because patients needed more notice to rearrange transport."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Other"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Grace to change the reminder job. SMS volume roughly doubles – Owen to update the cost forecast."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "C-J12",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "30210",
+      "issueKey": "APPT-33",
+      "author": {
+        "accountId": "c-acc-grace",
+        "displayName": "Grace Liu"
+      },
+      "date": "2026-09-03T12:00:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Reminder job updated for the 72h/24h schedule, deployed to staging. Saturday/Sunday sends work, it was a cron typo."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "C-J13",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "30222",
+      "issueKey": "APPT-20",
+      "author": {
+        "accountId": "c-acc-owen",
+        "displayName": "Owen Price"
+      },
+      "date": "2026-09-08T09:45:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "For the lessons-learned log: if we had decided to buy the off-the-shelf portal last year we'd still be waiting for the vendor's FHIR module. Building was the right call in hindsight."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "C-S08",
+      "version": 1,
+      "type": "confluence-page",
+      "id": "551210",
+      "title": "SMS provider contract",
+      "spaceKey": "APPT",
+      "author": {
+        "accountId": "c-acc-owen",
+        "displayName": "Owen Price"
+      },
+      "date": "2026-09-15T11:00:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 1
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "SMS provider contract"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Our current SMS contract ends in December. With the 72h + 24h reminders the volume roughly doubles, so the price per message matters more now."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Decision pending: ",
+                "marks": [
+                  {
+                    "type": "strong"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "SMS provider contract renewal (current provider vs the framework supplier), procurement to bring quotes."
+              }
+            ]
+          },
+          {
+            "type": "bulletList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Current provider – known, reliable, price per SMS 3.1p"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Framework supplier – 2.2p, but no delivery receipts on the cheapest tier"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "C-J14",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "30240",
+      "issueKey": "APPT-41",
+      "author": {
+        "accountId": "c-acc-farah",
+        "displayName": "Farah Siddiqui"
+      },
+      "date": "2026-09-22T14:30:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "First day of the real pilot: 63 online bookings, 4 cancellations, zero calls to the line about the new system. The receptionists are delighted 😊"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "C-J15",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "30251",
+      "issueKey": "APPT-30",
+      "author": {
+        "accountId": "c-acc-elena",
+        "displayName": "Elena Petrova"
+      },
+      "date": "2026-09-25T10:10:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Accessibility audit report is in: 2 minor issues (focus order on the date picker, one contrast issue), both fixed. Closing this."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

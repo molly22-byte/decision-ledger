@@ -1,0 +1,2442 @@
+{
+  "project": {
+    "key": "B",
+    "name": "Brewly smart kettle launch campaign (marketing team)",
+    "jiraProject": "BREW",
+    "space": "BREW",
+    "site": "https://orchardpike.example.net"
+  },
+  "people": {
+    "maya": {
+      "accountId": "b-acc-maya",
+      "displayName": "Maya Chen"
+    },
+    "jonas": {
+      "accountId": "b-acc-jonas",
+      "displayName": "Jonas Berg"
+    },
+    "aisha": {
+      "accountId": "b-acc-aisha",
+      "displayName": "Aisha Bello"
+    },
+    "carlos": {
+      "accountId": "b-acc-carlos",
+      "displayName": "Carlos Mendes"
+    },
+    "ruth": {
+      "accountId": "b-acc-ruth",
+      "displayName": "Ruth Adler"
+    },
+    "kenji": {
+      "accountId": "b-acc-kenji",
+      "displayName": "Kenji Watanabe"
+    }
+  },
+  "sources": [
+    {
+      "key": "B-S01",
+      "version": 1,
+      "type": "confluence-page",
+      "id": "772001",
+      "title": "Launch kickoff – 4 Aug",
+      "spaceKey": "BREW",
+      "author": {
+        "accountId": "b-acc-jonas",
+        "displayName": "Jonas Berg"
+      },
+      "date": "2026-08-04T14:00:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 1
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Brewly launch kickoff – 4 Aug"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Present: Maya, Jonas, Aisha, Carlos, Ruth, Kenji, plus Lukas from sales for the pricing bit. Notes: Jonas."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "First proper kickoff after the product team finally handed over the samples – everyone got to take one home, "
+              },
+              {
+                "type": "text",
+                "text": "Carlos already managed to descale his wrong. Mood good, timeline tight."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Timing"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Kenji showed the category data: kitchen appliance searches start climbing late September and peak before the holidays. "
+              },
+              {
+                "type": "text",
+                "text": "HomeHaus prints their autumn catalogue in early October and wants a date by end of August."
+              }
+            ]
+          },
+          {
+            "type": "decisionList",
+            "attrs": {
+              "localId": "dl-0001"
+            },
+            "content": [
+              {
+                "type": "decisionItem",
+                "attrs": {
+                  "localId": "b-s01-date",
+                  "state": "DECIDED"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Launch date is Thursday 15 October (Maya signed off) because it lines up with the autumn buying season and the HomeHaus catalogue."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Context: last year's team decided to launch the blender on Black Friday, which buried it under every discount in the country. "
+              },
+              {
+                "type": "text",
+                "text": "Nobody wants a repeat."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Pricing"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Lukas walked through margin. Main competitor sits at €149. After a lot of spreadsheet gymnastics we agreed to price the kettle at €129 at launch because it undercuts the main competitor by €20 without going below our margin floor."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Channels (first pass)"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Carlos floated a TV spot again; way out of budget, nobody pushed for it. Digital first, creators, retail. "
+              },
+              {
+                "type": "text",
+                "text": "Have we agreed to a launch event or is it digital only? Maya wants to think about it."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Next"
+              }
+            ]
+          },
+          {
+            "type": "taskList",
+            "attrs": {
+              "localId": "tl-0002"
+            },
+            "content": [
+              {
+                "type": "taskItem",
+                "attrs": {
+                  "localId": "ti-0003",
+                  "state": "TODO"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Aisha – creative brief draft"
+                  }
+                ]
+              },
+              {
+                "type": "taskItem",
+                "attrs": {
+                  "localId": "ti-0004",
+                  "state": "TODO"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Carlos – paid social options on BREW-12"
+                  }
+                ]
+              },
+              {
+                "type": "taskItem",
+                "attrs": {
+                  "localId": "ti-0005",
+                  "state": "TODO"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Jonas – book weekly sync"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "B-J01",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "20101",
+      "issueKey": "BREW-12",
+      "author": {
+        "accountId": "b-acc-carlos",
+        "displayName": "Carlos Mendes"
+      },
+      "date": "2026-08-06T10:30:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Paid social options, rough numbers from the last two campaigns:"
+              }
+            ]
+          },
+          {
+            "type": "bulletList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Instagram – CPM €6.10 for 25-40 urban, great creative formats"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "TikTok – CPM €4.80, younger skew but the coffee niche is huge there"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Facebook – CPM €12.40 and climbing, audience skews 45+"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Should we drop Facebook entirely? Ad costs there doubled for our audience since last year. "
+              },
+              {
+                "type": "mention",
+                "attrs": {
+                  "id": "acc-maya-chen",
+                  "text": "@Maya Chen"
+                }
+              },
+              {
+                "type": "text",
+                "text": " your call"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "B-J02",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "20102",
+      "issueKey": "BREW-12",
+      "author": {
+        "accountId": "b-acc-maya",
+        "displayName": "Maya Chen"
+      },
+      "date": "2026-08-10T08:15:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Sorry, was on leave last week."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "alright, TikTok and Instagram it is for paid social, Facebook is out – the CPMs for under-35s are half and that's where the coffee crowd lives. "
+              },
+              {
+                "type": "text",
+                "text": "Carlos please move the Facebook budget line into creator boosts."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "B-S02",
+      "version": 1,
+      "type": "confluence-page",
+      "id": "772040",
+      "title": "Creative brief – tagline & messaging",
+      "spaceKey": "BREW",
+      "author": {
+        "accountId": "b-acc-aisha",
+        "displayName": "Aisha Bello"
+      },
+      "date": "2026-08-18T11:00:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 1
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Creative brief – tagline & messaging"
+              }
+            ]
+          },
+          {
+            "type": "panel",
+            "attrs": {
+              "panelType": "note"
+            },
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Owner: Aisha. Draft for the agency, please comment by Friday."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Who we are talking to"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Urban 25–40s who care about coffee and tea more than they care about kitchen gadgets. They already own a kettle; "
+              },
+              {
+                "type": "text",
+                "text": "our job is to make them feel their current one is ruining their pour-over. Tone: warm, a bit nerdy, never preachy about energy saving "
+              },
+              {
+                "type": "text",
+                "text": "(even though the kettle does save energy, that is a supporting point, not the headline)."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Tagline"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "We tested four lines with 600 people through the panel tool. Results are in the attached deck, quick version below."
+              }
+            ]
+          },
+          {
+            "type": "bulletList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "\"Boil less. Taste more.\" – 41% first preference"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "\"The last kettle you'll love\" – 24%"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "\"Precision for every cup\" – 19%"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "\"Hot water, finally done right\" – 16%"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "decisionList",
+            "attrs": {
+              "localId": "dl-0006"
+            },
+            "content": [
+              {
+                "type": "decisionItem",
+                "attrs": {
+                  "localId": "b-s02-tag",
+                  "state": "DECIDED"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Campaign tagline is \"Boil less. Taste more.\""
+                  }
+                ]
+              },
+              {
+                "type": "decisionItem",
+                "attrs": {
+                  "localId": "b-s02-voice",
+                  "state": "UNDECIDED"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Use a celebrity voice-over for the launch film?"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Things we won't do"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Legal reviewed the first concepts. We will not run comparative ads that name competitors, because legal says the claims need independent lab data we don't have. "
+              },
+              {
+                "type": "text",
+                "text": "Generic \"ordinary kettles\" comparisons are fine."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Also: we agreed to disagree on whether teal is a colour or a lifestyle. Aisha says lifestyle."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Mandatories"
+              }
+            ]
+          },
+          {
+            "type": "bulletList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Logo lock-up from the brand book v4"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Energy claim footnote on every asset that mentions energy"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Product shots from the July shoot only"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "B-J03",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "20130",
+      "issueKey": "BREW-20",
+      "author": {
+        "accountId": "b-acc-aisha",
+        "displayName": "Aisha Bello"
+      },
+      "date": "2026-08-20T15:45:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Creator plan update after talking to the two agencies:"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Decision: no creator gets paid more than €2,000 per post, since we'd rather have 30 micro creators than 3 big names."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The agencies were not thrilled lol but they have enough people in the 20k-150k range."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "B-S03",
+      "version": 1,
+      "type": "confluence-page",
+      "id": "772066",
+      "title": "Agency selection – launch film",
+      "spaceKey": "BREW",
+      "author": {
+        "accountId": "b-acc-kenji",
+        "displayName": "Kenji Watanabe"
+      },
+      "date": "2026-08-25T13:20:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 1
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Agency selection – launch film"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Three studios pitched last week. Scores below are the average of Maya, Aisha and me (1-5)."
+              }
+            ]
+          },
+          {
+            "type": "bulletList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Studio Nord – creative 4.3, quote €38k, can deliver final cut by 20 Sep"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Brightwater Films – creative 4.6, quote €61k, earliest delivery 5 Oct"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Kaleido – creative 3.4, quote €29k, but their reel is mostly cars"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Brightwater was everyone's favourite creatively but 5 Oct is too close to launch for retailer screens and the extra €23k would come out of creator budget. "
+              },
+              {
+                "type": "text",
+                "text": "Going with Studio Nord for the launch film – lowest serious quote and they can deliver the final cut by 20 Sep."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Suggestion (not agreed to yet): ask Studio Nord for a second, vertical cut for TikTok. Carlos to check if it fits the budget."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "PO raised on 26 Aug.",
+                "marks": [
+                  {
+                    "type": "em"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "B-J04",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "20141",
+      "issueKey": "BREW-25",
+      "author": {
+        "accountId": "b-acc-jonas",
+        "displayName": "Jonas Berg"
+      },
+      "date": "2026-08-27T09:00:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Launch email sequence: welcome, launch day, 7-day follow up."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "We've decided to use HubSpot for the launch emails since the CRM data is already there and sales can see opens."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Templates go to Aisha for copy next week."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "B-J05",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "20150",
+      "issueKey": "BREW-20",
+      "author": {
+        "accountId": "b-acc-carlos",
+        "displayName": "Carlos Mendes"
+      },
+      "date": "2026-08-28T16:10:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Love the micro creator approach. One worry: last time a creator posted about a competitor's recall in the same week and it got awkward."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Proposal: let's agree to a list of creators that Ruth pre-approves before any contract goes out. Thoughts?"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "B-S02",
+      "version": 2,
+      "type": "confluence-page",
+      "id": "772040",
+      "title": "Creative brief – tagline & messaging",
+      "spaceKey": "BREW",
+      "author": {
+        "accountId": "b-acc-aisha",
+        "displayName": "Aisha Bello"
+      },
+      "date": "2026-09-01T10:05:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 1
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Creative brief – tagline & messaging"
+              }
+            ]
+          },
+          {
+            "type": "panel",
+            "attrs": {
+              "panelType": "note"
+            },
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Owner: Aisha. Draft for the agency, please comment by Friday."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Who we are talking to"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Urban 25–40s who care about coffee and tea more than they care about kitchen gadgets. They already own a kettle; "
+              },
+              {
+                "type": "text",
+                "text": "our job is to make them feel their current one is ruining their pour-over. Tone: warm, a bit nerdy, never preachy about energy saving "
+              },
+              {
+                "type": "text",
+                "text": "(even though the kettle does save energy, that is a supporting point, not the headline)."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Tagline"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "We tested four lines with 600 people through the panel tool. Results are in the attached deck, quick version below."
+              }
+            ]
+          },
+          {
+            "type": "bulletList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "\"Boil less. Taste more.\" – 41% first preference"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "\"The last kettle you'll love\" – 24%"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "\"Precision for every cup\" – 19%"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "\"Hot water, finally done right\" – 16%"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "decisionList",
+            "attrs": {
+              "localId": "dl-0007"
+            },
+            "content": [
+              {
+                "type": "decisionItem",
+                "attrs": {
+                  "localId": "b-s02-tag",
+                  "state": "DECIDED"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Campaign tagline is \"Boil less. Taste more.\" because it scored highest in the consumer test with 41% first preference."
+                  }
+                ]
+              },
+              {
+                "type": "decisionItem",
+                "attrs": {
+                  "localId": "b-s02-voice",
+                  "state": "UNDECIDED"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Use a celebrity voice-over for the launch film?"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Things we won't do"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Legal reviewed the first concepts. We will not run comparative ads that name competitors, because legal says the claims need independent lab data we don't have. "
+              },
+              {
+                "type": "text",
+                "text": "Generic \"ordinary kettles\" comparisons are fine."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Also: we agreed to disagree on whether teal is a colour or a lifestyle. Aisha says lifestyle."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Mandatories"
+              }
+            ]
+          },
+          {
+            "type": "bulletList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Logo lock-up from the brand book v4"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Energy claim footnote on every asset that mentions energy"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Product shots from the July shoot only"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "B-J06",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "20162",
+      "issueKey": "BREW-31",
+      "author": {
+        "accountId": "b-acc-ruth",
+        "displayName": "Ruth Adler"
+      },
+      "date": "2026-09-02T11:25:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Press embargo: do we agree to lift it at 6am so the breakfast TV shows can use it? Two of them asked."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "B-J07",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "20168",
+      "issueKey": "BREW-31",
+      "author": {
+        "accountId": "b-acc-kenji",
+        "displayName": "Kenji Watanabe"
+      },
+      "date": "2026-09-04T09:40:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "fine, embargo lifts at 9:00 CET on launch day then – 6am is too early for the German trade press and they asked nicely. "
+              },
+              {
+                "type": "text",
+                "text": "Breakfast TV can get a heads-up call the day before."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "B-S04",
+      "version": 1,
+      "type": "confluence-page",
+      "id": "772101",
+      "title": "Channel plan v3",
+      "spaceKey": "BREW",
+      "author": {
+        "accountId": "b-acc-carlos",
+        "displayName": "Carlos Mendes"
+      },
+      "date": "2026-09-08T12:00:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 1
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Channel plan v3"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "v3 after the budget review. Changes from v2 are in bold. Total working media: €240k."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Markets"
+              }
+            ]
+          },
+          {
+            "type": "decisionList",
+            "attrs": {
+              "localId": "dl-0008"
+            },
+            "content": [
+              {
+                "type": "decisionItem",
+                "attrs": {
+                  "localId": "b-s04-mkts",
+                  "state": "DECIDED"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Launch markets are Germany and Austria only; Switzerland waits until 2027 because CHF pricing and the Swiss distributor contract aren't ready."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Retail"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Big news from Kenji's meetings. HomeHaus offered end-cap displays in 180 stores if they get six weeks of exclusivity. "
+              },
+              {
+                "type": "text",
+                "text": "Retail partner for launch is HomeHaus only – Kitchenly and the marketplaces wait until January, the end-caps are worth more than the extra reach."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Paid split"
+              }
+            ]
+          },
+          {
+            "type": "bulletList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Instagram 45%",
+                        "marks": [
+                          {
+                            "type": "strong"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "TikTok 35%",
+                        "marks": [
+                          {
+                            "type": "strong"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Search 15%"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Retail media 5%"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "We haven't decided whether to boost YouTube pre-roll – depends on how the film turns out."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "B-J08",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "20180",
+      "issueKey": "BREW-40",
+      "author": {
+        "accountId": "b-acc-aisha",
+        "displayName": "Aisha Bello"
+      },
+      "date": "2026-09-10T14:00:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Synced with web team, they can have the page ready in 3 days once copy is final."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Decision: the landing page goes live one week before launch with a waitlist form."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "mention",
+                "attrs": {
+                  "id": "acc-kenji-watanabe",
+                  "text": "@Kenji Watanabe"
+                }
+              },
+              {
+                "type": "text",
+                "text": " can you check the form copy with Ruth? The privacy text needs her eye."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "B-J09",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "20188",
+      "issueKey": "BREW-12",
+      "author": {
+        "accountId": "b-acc-carlos",
+        "displayName": "Carlos Mendes"
+      },
+      "date": "2026-09-14T10:00:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Reminder: we agreed to cap paid social at 40% of the media budget back in the annual plan, so the new split (80% social) needs Maya's sign-off as an exception."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "B-S05",
+      "version": 1,
+      "type": "confluence-page",
+      "id": "772130",
+      "title": "Press & PR plan",
+      "spaceKey": "BREW",
+      "author": {
+        "accountId": "b-acc-ruth",
+        "displayName": "Ruth Adler"
+      },
+      "date": "2026-09-15T09:30:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 1
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Press & PR plan"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Working draft. Embargo details are on BREW-31."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Targets"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "attrs": {
+              "order": 1
+            },
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Coffee & lifestyle press (12 titles)"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "German tech press (6 titles)"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Regional morning shows (2)"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Decision pending: ",
+                "marks": [
+                  {
+                    "type": "strong"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "whether journalists get a review unit to keep or a loan unit. Finance has opinions."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Press kit"
+              }
+            ]
+          },
+          {
+            "type": "bulletList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Fact sheet (Kenji)"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Hero photos – teal and graphite"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Founder quote – still being written, sorry"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "taskList",
+            "attrs": {
+              "localId": "tl-0009"
+            },
+            "content": [
+              {
+                "type": "taskItem",
+                "attrs": {
+                  "localId": "ti-0010",
+                  "state": "TODO"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Ruth – decide on the press list cut-off by 22 Sep"
+                  }
+                ]
+              },
+              {
+                "type": "taskItem",
+                "attrs": {
+                  "localId": "ti-0011",
+                  "state": "TODO"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Kenji – fact sheet v2"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "B-J08",
+      "version": 2,
+      "type": "jira-comment",
+      "id": "20180",
+      "issueKey": "BREW-40",
+      "author": {
+        "accountId": "b-acc-aisha",
+        "displayName": "Aisha Bello"
+      },
+      "date": "2026-09-17T08:50:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Synced with web team, they can have the page ready in 3 days once copy is final."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Decision: the landing page goes live one week before launch with a waitlist form, because HomeHaus wants sign-up numbers for the reorder forecast (see BREW-44)."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "mention",
+                "attrs": {
+                  "id": "acc-kenji-watanabe",
+                  "text": "@Kenji Watanabe"
+                }
+              },
+              {
+                "type": "text",
+                "text": " can you check the form copy with Ruth? The privacy text needs her eye."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "B-J10",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "20201",
+      "issueKey": "BREW-25",
+      "author": {
+        "accountId": "b-acc-jonas",
+        "displayName": "Jonas Berg"
+      },
+      "date": "2026-09-22T13:35:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Ugh. HubSpot's marketing tier would cost us an extra €800/month at our contact volume, nobody had checked the pricing page since the contact list grew."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "After a quick call with Maya we decided to send the launch emails from Brevo instead of HubSpot, because it's a tenth of the price and the templates port over. Sales can still see opens via the sync."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "B-J11",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "20210",
+      "issueKey": "BREW-50",
+      "author": {
+        "accountId": "b-acc-maya",
+        "displayName": "Maya Chen"
+      },
+      "date": "2026-09-25T17:00:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Got a quote for the rooftop venue. To be clear: we haven't decided yet whether there's a physical launch event at all, it depends on stock and on the creator budget."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "B-S06",
+      "version": 1,
+      "type": "confluence-page",
+      "id": "772160",
+      "title": "Weekly campaign sync – 29 Sep",
+      "spaceKey": "BREW",
+      "author": {
+        "accountId": "b-acc-jonas",
+        "displayName": "Jonas Berg"
+      },
+      "date": "2026-09-29T15:00:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 1
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Weekly campaign sync – 29 Sep"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Short one, half the team at the trade fair. Kenji dialled in from the train, so apologies for the gaps."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Status"
+              }
+            ]
+          },
+          {
+            "type": "bulletList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Film: Studio Nord delivered the rough cut, looks great, colour grade this week"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Creators: 27 signed, 3 in contract"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Landing page: copy final, waitlist form under privacy review"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Production: ⚠ second batch delayed, Kenji chasing the factory"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Budget"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Carlos showed the pacing. If we had agreed to the TV spot back in August we'd have nothing left for creators right now, so, good call everyone. "
+              },
+              {
+                "type": "text",
+                "text": "Underspend on search, will move €5k to TikTok."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Risks"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Production delay is the big one. If the second batch slips more than a week we may have to talk about the date. Maya wants options by Friday."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "B-S07",
+      "version": 1,
+      "type": "confluence-page",
+      "id": "772188",
+      "title": "Launch date change – 6 Oct",
+      "spaceKey": "BREW",
+      "author": {
+        "accountId": "b-acc-maya",
+        "displayName": "Maya Chen"
+      },
+      "date": "2026-10-06T10:00:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 1
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Launch date change"
+              }
+            ]
+          },
+          {
+            "type": "panel",
+            "attrs": {
+              "panelType": "warning"
+            },
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Please read before talking to any partner or journalist this week."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The factory confirmed the second production batch is two weeks late. Without it we'd have stock for roughly half of the HomeHaus stores, "
+              },
+              {
+                "type": "text",
+                "text": "and an empty end-cap is worse than no end-cap."
+              }
+            ]
+          },
+          {
+            "type": "decisionList",
+            "attrs": {
+              "localId": "dl-0012"
+            },
+            "content": [
+              {
+                "type": "decisionItem",
+                "attrs": {
+                  "localId": "b-s07-date",
+                  "state": "DECIDED"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Launch date moves to Thursday 29 October, replacing 15 October, because the second production batch is two weeks late and we won't launch without stock in HomeHaus stores."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "The retailer email last month said \"we agreed to 15 October\" – that was before the delay, Kenji has already sent them the new date. "
+              },
+              {
+                "type": "text",
+                "text": "Embargo time stays the same, just on the new day."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "What needs to move"
+              }
+            ]
+          },
+          {
+            "type": "bulletList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Creator posting calendar (Aisha)"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Paid flighting (Carlos)"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Press embargo date (Ruth)"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Landing page go-live (web team)"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "B-J12",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "20230",
+      "issueKey": "BREW-31",
+      "author": {
+        "accountId": "b-acc-ruth",
+        "displayName": "Ruth Adler"
+      },
+      "date": "2026-10-07T09:20:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Press kit v2 uploaded with the new date, photos are the new teal ones. Embargo notice resent to all 20 contacts."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "B-J13",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "20241",
+      "issueKey": "BREW-12",
+      "author": {
+        "accountId": "b-acc-carlos",
+        "displayName": "Carlos Mendes"
+      },
+      "date": "2026-10-08T11:05:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Fun fact for the retro: if we had decided to keep Facebook we'd be paying roughly twice the CPM right now, their auction went crazy this month."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "B-S08",
+      "version": 1,
+      "type": "confluence-page",
+      "id": "772210",
+      "title": "Post-launch measurement plan",
+      "spaceKey": "BREW",
+      "author": {
+        "accountId": "b-acc-kenji",
+        "displayName": "Kenji Watanabe"
+      },
+      "date": "2026-10-20T14:30:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 1
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Post-launch measurement plan"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "What we will report in the first 6 weeks after launch, and who owns which number."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "KPIs"
+              }
+            ]
+          },
+          {
+            "type": "bulletList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Sell-out at HomeHaus (weekly, from their portal)"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Waitlist → purchase conversion"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Creator content reach and saves"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Branded search volume"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "We haven't agreed on the attribution model yet – last-click undersells creators, Carlos is testing a data-driven model."
+              }
+            ]
+          },
+          {
+            "type": "decisionList",
+            "attrs": {
+              "localId": "dl-0013"
+            },
+            "content": [
+              {
+                "type": "decisionItem",
+                "attrs": {
+                  "localId": "b-s08-ref",
+                  "state": "UNDECIDED"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Run a referral programme in November?"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "B-J14",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "20255",
+      "issueKey": "BREW-40",
+      "author": {
+        "accountId": "b-acc-aisha",
+        "displayName": "Aisha Bello"
+      },
+      "date": "2026-10-22T18:30:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Waitlist page is live, 4,180 sign-ups in the first two days 🎉 HomeHaus asked for a daily export, set that up."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "B-J15",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "20270",
+      "issueKey": "BREW-20",
+      "author": {
+        "accountId": "b-acc-kenji",
+        "displayName": "Kenji Watanabe"
+      },
+      "date": "2026-10-30T19:00:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Launch day recap: creators posted 34 pieces, two went properly viral (the latte art one!). Thanks everyone, what a week."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "project": "A",
+  "name": "Fernbrook mobile banking app (fintech, software team)",
+  "split": "dev",
+  "conventions": "See eval/README.md: decidedBy = the person named as making the call, else the author of the notes; date = day the decision was first made; status = what the ledger should hold after capture (native decided item -> active, text -> proposed, replaced -> superseded).",
+
+  "decisions": [
+    {
+      "id": "A-D01", "source": "A-S01", "wording": "native",
+      "evidence": ["Use PostgreSQL for the transactions ledger"],
+      "title": "Use PostgreSQL for the transactions ledger",
+      "rationale": "Need proper ACID transactions and joins for the reconciliation reports",
+      "decidedBy": "Tomás Ruiz", "date": "2026-09-08",
+      "tags": ["database", "postgresql", "ledger"], "affects": [],
+      "status": "active",
+      "notes": "Page written by Priya, but the item says it was Tomás's call."
+    },
+    {
+      "id": "A-D02", "source": "A-S01", "wording": "phrase",
+      "evidence": ["we agreed to build the app in React Native"],
+      "title": "Build the app in React Native",
+      "rationale": "One squad can ship iOS and Android together",
+      "decidedBy": "Priya Raman", "date": "2026-09-08",
+      "tags": ["mobile", "react-native", "framework"], "affects": [],
+      "status": "proposed"
+    },
+    {
+      "id": "A-D03", "source": "A-J02", "wording": "indirect",
+      "evidence": ["ok lets go with Plaid for bank linking then"],
+      "title": "Use Plaid for bank linking",
+      "rationale": "Sandbox tests went fine and EU coverage is good enough for the launch markets",
+      "decidedBy": "Tomás Ruiz", "date": "2026-09-12",
+      "tags": ["bank-linking", "plaid", "open-banking"], "affects": ["FERN-101"],
+      "status": "proposed"
+    },
+    {
+      "id": "A-D04", "source": "A-S02", "wording": "native",
+      "evidence": ["Require biometric re-authentication for transfers above €250"],
+      "title": "Require biometric re-authentication for transfers above €250",
+      "rationale": "PSD2 strong customer authentication requires it for remote payments",
+      "decidedBy": "Lena Fischer", "date": "2026-09-15",
+      "tags": ["security", "biometrics", "transfers", "psd2"], "affects": [],
+      "status": "active",
+      "notes": "v1 had no rationale; the page edit on 29 Sep added it (expected op: update)."
+    },
+    {
+      "id": "A-D05", "source": "A-J05", "wording": "phrase",
+      "evidence": ["card freeze toggle moves to 1.2, not 1.1"],
+      "title": "Card freeze toggle moves to release 1.2, not 1.1",
+      "rationale": "The processor's freeze API isn't live until November",
+      "decidedBy": "Dev Malhotra", "date": "2026-10-01",
+      "tags": ["card-freeze", "release", "card-processor"], "affects": ["FERN-142", "FERN-150"],
+      "status": "proposed",
+      "notes": "v1 had no rationale; the comment edit on 6 Oct added the reason and FERN-150 (expected op: update)."
+    },
+    {
+      "id": "A-D06", "source": "A-S04", "wording": "indirect",
+      "evidence": ["every new endpoint lives under /v2 and /v1 is frozen"],
+      "title": "New endpoints go under /v2; /v1 is frozen (bug fixes only)",
+      "rationale": "App versions in the field can't be force-upgraded, and a breaking /v1 change took down the transactions screen",
+      "decidedBy": "Tomás Ruiz", "date": "2026-09-29",
+      "tags": ["api", "versioning", "backend"], "affects": [],
+      "status": "proposed"
+    },
+    {
+      "id": "A-D07", "source": "A-S06", "wording": "native",
+      "evidence": ["Minimum supported OS versions are iOS 16 and Android 10"],
+      "title": "Minimum supported OS versions are iOS 16 and Android 10",
+      "rationale": "Under 3% of beta users are on older versions, and dropping them removes the legacy keychain workarounds",
+      "decidedBy": "Dev Malhotra", "date": "2026-10-20",
+      "tags": ["ios", "android", "os-support"], "affects": [],
+      "status": "active"
+    },
+    {
+      "id": "A-D08", "source": "A-J03", "wording": "phrase",
+      "evidence": ["decided to use LaunchDarkly for feature flags"],
+      "title": "Use LaunchDarkly for feature flags",
+      "rationale": "The homegrown toggles broke twice in August and nobody wants to maintain them",
+      "decidedBy": "Hannah Okafor", "date": "2026-09-18",
+      "tags": ["feature-flags", "launchdarkly"], "affects": ["FERN-118"],
+      "status": "superseded", "supersededBy": "A-D14"
+    },
+    {
+      "id": "A-D09", "source": "A-J04", "wording": "indirect",
+      "evidence": ["Sentry it is for crash reporting"],
+      "title": "Use Sentry for crash reporting",
+      "rationale": "It already integrates with React Native and the team knows it",
+      "decidedBy": "Hannah Okafor", "date": "2026-09-24",
+      "tags": ["crash-reporting", "sentry", "monitoring"], "affects": ["FERN-133"],
+      "status": "proposed"
+    },
+    {
+      "id": "A-D10", "source": "A-S03", "wording": "native",
+      "evidence": ["Release train every second Tuesday"],
+      "title": "Release train every second Tuesday",
+      "rationale": "Two weeks gives QA a full regression cycle",
+      "decidedBy": "Sam Whitaker", "date": "2026-09-22",
+      "tags": ["release", "release-train", "schedule"], "affects": [],
+      "status": "superseded", "supersededBy": "A-D13"
+    },
+    {
+      "id": "A-D11", "source": "A-S02", "wording": "phrase",
+      "evidence": ["We will not store full card numbers on the device"],
+      "title": "Do not store full card numbers on the device, only processor tokens",
+      "rationale": "Keeps the app out of PCI DSS scope",
+      "decidedBy": "Lena Fischer", "date": "2026-09-15",
+      "tags": ["security", "pci", "card-data"], "affects": [],
+      "status": "proposed"
+    },
+    {
+      "id": "A-D12", "source": "A-S05", "wording": "indirect",
+      "evidence": ["OneSignal is out, we send push notifications through FCM and APNs directly"],
+      "title": "Send push notifications through FCM and APNs directly, not OneSignal",
+      "rationale": "OneSignal's EU data residency add-on costs too much and we only need basic pushes",
+      "decidedBy": "Hannah Okafor", "date": "2026-10-13",
+      "tags": ["push-notifications", "fcm", "apns"], "affects": [],
+      "status": "proposed"
+    },
+    {
+      "id": "A-D13", "source": "A-S07", "wording": "native",
+      "evidence": ["Release train moves to weekly, every Thursday, starting 12 Nov"],
+      "title": "Release train moves to weekly, every Thursday, from 12 Nov",
+      "rationale": "Tuesday releases kept colliding with the bank partner's maintenance window and small fixes waited too long",
+      "decidedBy": "Priya Raman", "date": "2026-11-03",
+      "tags": ["release", "release-train", "schedule"], "affects": [],
+      "status": "active", "supersedes": "A-D10"
+    },
+    {
+      "id": "A-D14", "source": "A-J10", "wording": "phrase",
+      "evidence": ["we decided to switch feature flags to Firebase Remote Config instead of LaunchDarkly"],
+      "title": "Switch feature flags to Firebase Remote Config instead of LaunchDarkly",
+      "rationale": "LaunchDarkly's annual minimum is over the tooling budget and Remote Config is free at our scale",
+      "decidedBy": "Priya Raman", "date": "2026-10-27",
+      "tags": ["feature-flags", "firebase", "remote-config"], "affects": ["FERN-118"],
+      "status": "proposed", "supersedes": "A-D08"
+    }
+  ],
+
+  "traps": [
+    { "id": "A-T01", "source": "A-S01", "kind": "rejected", "evidence": "Ravi floated MongoDB again", "why": "Idea raised and dropped; nothing was decided about MongoDB." },
+    { "id": "A-T02", "source": "A-S01", "kind": "question", "evidence": "Have we agreed to Kotlin Multiplatform for the home screen widgets", "why": "Open question." },
+    { "id": "A-T03", "source": "A-S01", "kind": "quoted-old", "evidence": "back in March the old platform team decided to use Firebase Auth", "why": "Describes an old decision being migrated away from; not a decision of this team." },
+    { "id": "A-T04", "source": "A-S02", "kind": "undecided-item", "evidence": "Root/jailbreak detection in v1", "why": "Decision item left UNDECIDED; text says no conclusion." },
+    { "id": "A-T05", "source": "A-S03", "kind": "suggestion", "evidence": "Suggestion (not agreed to yet): a 48h code freeze", "why": "Explicitly not agreed." },
+    { "id": "A-T06", "source": "A-S03", "kind": "small-talk", "evidence": "we agreed to disagree on whether release notes should have emojis", "why": "Joke." },
+    { "id": "A-T07", "source": "A-J06", "kind": "question", "evidence": "Do we agree to test freeze on both platforms", "why": "Question." },
+    { "id": "A-T08", "source": "A-J07", "kind": "suggestion", "evidence": "Proposal: let's agree to retire the homegrown toggle table", "why": "Proposal asking for thoughts." },
+    { "id": "A-T09", "source": "A-J08", "kind": "quoted-old", "evidence": "we agreed to keep PII out of analytics events back at the August privacy review", "why": "Reminder of an earlier decision made elsewhere; not a new decision in this comment." },
+    { "id": "A-T10", "source": "A-S06", "kind": "not-decided", "evidence": "We haven't decided on dark mode for v1 yet", "why": "Explicitly undecided." },
+    { "id": "A-T11", "source": "A-J11", "kind": "not-decided", "evidence": "we haven't decided yet whether dark mode makes v1", "why": "Explicitly undecided." },
+    { "id": "A-T12", "source": "A-S07", "kind": "quoted-old", "evidence": "Someone wrote \"we decided to ship on Fridays\" in the old runbook", "why": "Quoting a wrong old runbook line; says it never happened." },
+    { "id": "A-T13", "source": "A-S07", "kind": "action-item", "evidence": "Lena – decide on the KYC vendor by 14 Nov", "why": "Task to decide later." },
+    { "id": "A-T14", "source": "A-J13", "kind": "counterfactual", "evidence": "if we had decided to go with TrueLayer", "why": "Hypothetical about a choice that was not made." },
+    { "id": "A-T15", "source": "A-S08", "kind": "not-decided", "evidence": "Decision pending: KYC vendor (Onfido vs Veriff)", "why": "Pending." },
+    { "id": "A-T16", "source": "A-S08", "kind": "undecided-item", "evidence": "Pick Veriff as the KYC vendor", "why": "Decision item left UNDECIDED." },
+    { "id": "A-T17", "source": "A-J01", "kind": "question", "evidence": "Should we pick one before sprint planning on Monday", "why": "Question." }
+  ],
+
+  "ingestion": [
+    { "event": "A-S01@1", "expected": [
+      { "op": "create", "decision": "A-D01" }, { "op": "create", "decision": "A-D02" },
+      { "op": "ignore", "trap": "A-T01" }, { "op": "ignore", "trap": "A-T02" }, { "op": "ignore", "trap": "A-T03" } ] },
+    { "event": "A-J01@1", "expected": [ { "op": "ignore", "trap": "A-T17" } ] },
+    { "event": "A-J02@1", "expected": [ { "op": "create", "decision": "A-D03" } ] },
+    { "event": "A-S02@1", "expected": [
+      { "op": "create", "decision": "A-D04" }, { "op": "create", "decision": "A-D11" }, { "op": "ignore", "trap": "A-T04" } ] },
+    { "event": "A-J03@1", "expected": [ { "op": "create", "decision": "A-D08" } ] },
+    { "event": "A-S03@1", "expected": [
+      { "op": "create", "decision": "A-D10" }, { "op": "ignore", "trap": "A-T05" }, { "op": "ignore", "trap": "A-T06" } ] },
+    { "event": "A-J04@1", "expected": [ { "op": "create", "decision": "A-D09" } ] },
+    { "event": "A-S02@2", "expected": [ { "op": "update", "decision": "A-D04", "change": "rationale added" } ] },
+    { "event": "A-S04@1", "expected": [ { "op": "create", "decision": "A-D06" } ] },
+    { "event": "A-J05@1", "expected": [ { "op": "create", "decision": "A-D05" } ] },
+    { "event": "A-J06@1", "expected": [ { "op": "ignore", "trap": "A-T07" } ] },
+    { "event": "A-J05@2", "expected": [ { "op": "update", "decision": "A-D05", "change": "rationale and FERN-150 added" } ] },
+    { "event": "A-J07@1", "expected": [ { "op": "ignore", "trap": "A-T08" } ] },
+    { "event": "A-S05@1", "expected": [ { "op": "create", "decision": "A-D12" } ] },
+    { "event": "A-J08@1", "expected": [ { "op": "ignore", "trap": "A-T09" } ] },
+    { "event": "A-S06@1", "expected": [ { "op": "create", "decision": "A-D07" }, { "op": "ignore", "trap": "A-T10" } ] },
+    { "event": "A-J09@1", "expected": [] },
+    { "event": "A-J10@1", "expected": [ { "op": "supersede", "decision": "A-D14", "replaces": "A-D08" } ] },
+    { "event": "A-J11@1", "expected": [ { "op": "ignore", "trap": "A-T11" } ] },
+    { "event": "A-S07@1", "expected": [
+      { "op": "supersede", "decision": "A-D13", "replaces": "A-D10" },
+      { "op": "ignore", "trap": "A-T12" }, { "op": "ignore", "trap": "A-T13" } ] },
+    { "event": "A-J12@1", "expected": [] },
+    { "event": "A-J13@1", "expected": [ { "op": "ignore", "trap": "A-T14" } ] },
+    { "event": "A-J14@1", "expected": [] },
+    { "event": "A-S08@1", "expected": [ { "op": "ignore", "trap": "A-T15" }, { "op": "ignore", "trap": "A-T16" } ] },
+    { "event": "A-J15@1", "expected": [] }
+  ],
+
+  "queries": [
+    { "id": "A-Q01", "type": "direct", "text": "Which database do we use for the transactions ledger?", "relevant": ["A-D01"], "noAnswer": false, "contradicts": null },
+    { "id": "A-Q02", "type": "direct", "text": "What did we decide about feature flags?", "relevant": ["A-D14"], "staleRisk": ["A-D08"], "noAnswer": false, "contradicts": null },
+    { "id": "A-Q03", "type": "direct", "text": "What is the minimum iOS version we support?", "relevant": ["A-D07"], "noAnswer": false, "contradicts": null },
+    { "id": "A-Q04", "type": "direct", "text": "Which provider sends our push notifications?", "relevant": ["A-D12"], "noAnswer": false, "contradicts": null },
+    { "id": "A-Q05", "type": "paraphrase", "text": "How do users import their balances from other financial institutions?", "relevant": ["A-D03"], "noAnswer": false, "contradicts": null },
+    { "id": "A-Q06", "type": "paraphrase", "text": "Are we writing separate Swift and Kotlin codebases?", "relevant": ["A-D02"], "noAnswer": false, "contradicts": null },
+    { "id": "A-Q07", "type": "paraphrase", "text": "Which tool tells us when the thing blows up on someone's phone?", "relevant": ["A-D09"], "noAnswer": false, "contradicts": null },
+    { "id": "A-Q08", "type": "paraphrase", "text": "Are PANs saved on the handset?", "relevant": ["A-D11"], "noAnswer": false, "contradicts": null },
+    { "id": "A-Q09", "type": "history", "text": "Why did the release schedule change?", "includeAll": true, "relevant": ["A-D13", "A-D10"], "noAnswer": false, "contradicts": null },
+    { "id": "A-Q10", "type": "history", "text": "Why did we stop using LaunchDarkly?", "includeAll": true, "relevant": ["A-D14", "A-D08"], "noAnswer": false, "contradicts": null },
+    { "id": "A-Q11", "type": "history", "text": "What changed about the card freeze toggle timing?", "includeAll": true, "relevant": ["A-D05"], "noAnswer": false, "contradicts": null },
+    { "id": "A-Q12", "type": "no-answer", "text": "Which KYC vendor did we choose?", "relevant": [], "noAnswer": true, "contradicts": null },
+    { "id": "A-Q13", "type": "no-answer", "text": "Is dark mode in v1?", "relevant": [], "noAnswer": true, "contradicts": null },
+    { "id": "A-Q14", "type": "no-answer", "text": "Did we pick a crypto custody partner?", "relevant": [], "noAnswer": true, "contradicts": null },
+    { "id": "A-Q15", "type": "contradiction", "text": "Let's cache the full card number on the phone so checkout is faster", "relevant": ["A-D11"], "noAnswer": false, "contradicts": "A-D11" },
+    { "id": "A-Q16", "type": "contradiction", "text": "I'll book the next release for Tuesday as usual, two weeks after the last one", "relevant": ["A-D13"], "staleRisk": ["A-D10"], "noAnswer": false, "contradicts": "A-D13" },
+    { "id": "A-Q17", "type": "contradiction", "text": "I'm adding the LaunchDarkly SDK for the onboarding experiment flags", "relevant": ["A-D14"], "staleRisk": ["A-D08"], "noAnswer": false, "contradicts": "A-D14" },
+    { "id": "A-Q18", "type": "similar-not-contradiction", "text": "I'll add a refunds table to the Postgres ledger", "relevant": ["A-D01"], "noAnswer": false, "contradicts": null },
+    { "id": "A-Q19", "type": "similar-not-contradiction", "text": "Thursday's release will include the card freeze toggle in 1.2", "relevant": ["A-D13", "A-D05"], "noAnswer": false, "contradicts": null },
+    { "id": "A-Q20", "type": "similar-not-contradiction", "text": "We'll keep a processor token on the device for Apple Pay", "relevant": ["A-D11"], "noAnswer": false, "contradicts": null }
+  ]
+}

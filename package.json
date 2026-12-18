@@ -8,12 +8,18 @@
   "scripts": {
     "test": "vitest run",
     "test:watch": "vitest",
-    "lint": "forge lint"
+    "lint": "forge lint",
+    "eval:data": "node eval/build-data.js",
+    "eval": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./eval/lib/register-fakes.js eval/run.js"
   },
   "dependencies": {
     "@forge/api": "^8.6.0",
+    "@forge/bridge": "^7.5.1",
     "@forge/events": "^3.0.13",
-    "@forge/kvs": "^2.1.4"
+    "@forge/kvs": "^2.1.4",
+    "@forge/react": "^12.6.2",
+    "@forge/resolver": "^2.0.2",
+    "react": "^18.3.1"
   },
   "devDependencies": {
     "vitest": "^5.1.2"

@@ -1,0 +1,212 @@
+{
+  "project": "C",
+  "name": "Riverside hospital outpatient appointment booking (healthcare, fictional)",
+  "split": "test",
+  "conventions": "See eval/README.md. HELD-OUT: do not tune app code on this project.",
+
+  "decisions": [
+    {
+      "id": "C-D01", "source": "C-S01", "wording": "native",
+      "evidence": ["Patients can book online up to 8 weeks ahead"],
+      "title": "Patients can book online up to 8 weeks ahead",
+      "rationale": "Clinic templates are only published 8 weeks out",
+      "decidedBy": "Farah Siddiqui", "date": "2026-07-06",
+      "tags": ["booking-window", "online-booking", "templates"], "affects": [],
+      "status": "active",
+      "notes": "Page by Owen; the item says it was Farah's call."
+    },
+    {
+      "id": "C-D02", "source": "C-S01", "wording": "phrase",
+      "evidence": ["We agreed to send SMS reminders 48 hours before each appointment"],
+      "title": "Send SMS reminders 48 hours before each appointment",
+      "rationale": "The old 7-day reminder letters were ignored",
+      "decidedBy": "Owen Price", "date": "2026-07-06",
+      "tags": ["reminders", "sms"], "affects": [],
+      "status": "superseded", "supersededBy": "C-D13"
+    },
+    {
+      "id": "C-D03", "source": "C-J02", "wording": "indirect",
+      "evidence": ["patients sign in with a one-time code sent by SMS"],
+      "title": "Patients sign in with a one-time code sent by SMS (no passwords)",
+      "rationale": "Half the callers can't remember their passwords",
+      "decidedBy": "Grace Liu", "date": "2026-07-10",
+      "tags": ["login", "authentication", "sms"], "affects": ["APPT-12"],
+      "status": "proposed"
+    },
+    {
+      "id": "C-D04", "source": "C-S02", "wording": "native",
+      "evidence": ["Online cancellation is allowed up to 24 hours before the appointment"],
+      "title": "Online cancellation is allowed up to 24 hours before the appointment",
+      "rationale": "So the slot can be offered to the waiting list",
+      "decidedBy": "Farah Siddiqui", "date": "2026-07-14",
+      "tags": ["cancellation", "booking-rules", "waiting-list"], "affects": [],
+      "status": "active",
+      "notes": "v1 had no rationale; the page edit on 28 Jul added it (expected op: update)."
+    },
+    {
+      "id": "C-D05", "source": "C-J03", "wording": "phrase",
+      "evidence": ["walk-in and urgent clinics stay out of online booking"],
+      "title": "Walk-in and urgent clinics stay out of online booking",
+      "rationale": "Triage has to happen in person",
+      "decidedBy": "Nadia Haddad", "date": "2026-07-16",
+      "tags": ["scope", "urgent-care", "triage"], "affects": ["APPT-20"],
+      "status": "proposed"
+    },
+    {
+      "id": "C-D06", "source": "C-S03", "wording": "indirect",
+      "evidence": ["the booking service talks to the PAS only through the FHIR appointment API"],
+      "title": "The booking service talks to the PAS only through the FHIR appointment API; no direct database reads",
+      "rationale": "The PAS vendor won't support reading their tables, and schema changes would break us silently",
+      "decidedBy": "Grace Liu", "date": "2026-07-22",
+      "tags": ["integration", "fhir", "pas"], "affects": [],
+      "status": "proposed"
+    },
+    {
+      "id": "C-D07", "source": "C-S04", "wording": "native",
+      "evidence": ["Physiotherapy follow-up slots are 30 minutes"],
+      "title": "Physiotherapy follow-up slots are 30 minutes",
+      "rationale": "20-minute slots kept overrunning",
+      "decidedBy": "Nadia Haddad", "date": "2026-08-04",
+      "tags": ["physiotherapy", "slot-length", "templates"], "affects": [],
+      "status": "active"
+    },
+    {
+      "id": "C-D08", "source": "C-J04", "wording": "phrase",
+      "evidence": ["We've decided to host the booking service on the hospital's on-prem cluster"],
+      "title": "Host the booking service on the hospital's on-prem cluster",
+      "rationale": "IG wants patient identifiers to stay inside our own network",
+      "decidedBy": "Grace Liu", "date": "2026-07-20",
+      "tags": ["hosting", "infrastructure", "on-prem"], "affects": ["APPT-25"],
+      "status": "superseded", "supersededBy": "C-D14"
+    },
+    {
+      "id": "C-D09", "source": "C-J07", "wording": "indirect",
+      "evidence": ["WCAG 2.2 AA it is as the accessibility target"],
+      "title": "WCAG 2.2 AA is the accessibility target",
+      "rationale": "The council contract requires it and screen reader users found real blockers",
+      "decidedBy": "Elena Petrova", "date": "2026-07-31",
+      "tags": ["accessibility", "wcag"], "affects": ["APPT-30"],
+      "status": "proposed"
+    },
+    {
+      "id": "C-D10", "source": "C-J08", "wording": "phrase",
+      "evidence": ["after two missed appointments the patient gets a phone call from patient services"],
+      "title": "After two missed appointments the patient gets a phone call from patient services",
+      "rationale": "A call halved repeat no-shows in the 2025 audit",
+      "decidedBy": "Farah Siddiqui", "date": "2026-08-06",
+      "tags": ["missed-appointments", "no-shows", "patient-services"], "affects": ["APPT-41", "APPT-58"],
+      "status": "proposed",
+      "notes": "v1 had no rationale; the comment edit on 14 Aug added the reason and APPT-58 (expected op: update)."
+    },
+    {
+      "id": "C-D11", "source": "C-S02", "wording": "phrase",
+      "evidence": ["we will not show individual clinician names on the public booking page"],
+      "title": "Do not show individual clinician names on the public booking page",
+      "rationale": "Rotas change weekly and patients would book around specific doctors",
+      "decidedBy": "Nadia Haddad", "date": "2026-07-14",
+      "tags": ["booking-page", "clinicians", "privacy"], "affects": [],
+      "status": "proposed",
+      "notes": "Page by Farah; the text says Nadia was firm on it."
+    },
+    {
+      "id": "C-D12", "source": "C-S05", "wording": "indirect",
+      "evidence": ["the pilot runs in Dermatology and Physiotherapy only"],
+      "title": "The pilot runs in Dermatology and Physiotherapy only",
+      "rationale": "They have the cleanest templates and both leads volunteered",
+      "decidedBy": "Owen Price", "date": "2026-08-12",
+      "tags": ["pilot", "dermatology", "physiotherapy"], "affects": [],
+      "status": "proposed"
+    },
+    {
+      "id": "C-D13", "source": "C-S07", "wording": "native",
+      "evidence": ["Reminders go out 72 hours and 24 hours before the appointment"],
+      "title": "Reminders go out 72 hours and 24 hours before the appointment",
+      "rationale": "Patients needed more notice to rearrange transport",
+      "decidedBy": "Farah Siddiqui", "date": "2026-09-01",
+      "tags": ["reminders", "sms"], "affects": [],
+      "status": "active", "supersedes": "C-D02"
+    },
+    {
+      "id": "C-D14", "source": "C-J10", "wording": "phrase",
+      "evidence": ["we decided to move the booking service to the UK-region cloud tenancy instead of the on-prem cluster"],
+      "title": "Move the booking service to the UK-region cloud tenancy instead of the on-prem cluster",
+      "rationale": "The cluster can't be patched in time and IG signed off the cloud DPIA",
+      "decidedBy": "Owen Price", "date": "2026-08-18",
+      "tags": ["hosting", "infrastructure", "cloud"], "affects": ["APPT-25"],
+      "status": "proposed", "supersedes": "C-D08"
+    }
+  ],
+
+  "traps": [
+    { "id": "C-T01", "source": "C-S01", "kind": "quoted-old", "evidence": "In 2019 the trust decided to use paper letters for all outpatient bookings", "why": "Background on the old process being replaced." },
+    { "id": "C-T02", "source": "C-S01", "kind": "question", "evidence": "Have we agreed to include GP referrals in phase 1", "why": "Open question." },
+    { "id": "C-T03", "source": "C-S01", "kind": "rejected", "evidence": "Elena floated a chatbot for booking", "why": "Idea raised and dropped." },
+    { "id": "C-T04", "source": "C-J01", "kind": "question", "evidence": "Should we wait for the regional identity service", "why": "Question." },
+    { "id": "C-T05", "source": "C-S02", "kind": "undecided-item", "evidence": "Allow booking on behalf of a family member", "why": "Decision item left UNDECIDED." },
+    { "id": "C-T06", "source": "C-S02", "kind": "small-talk", "evidence": "we agreed to disagree about whether the waiting room needs a third coffee machine", "why": "Joke." },
+    { "id": "C-T07", "source": "C-S03", "kind": "suggestion", "evidence": "Suggestion (not agreed to yet): cache the slot list for 5 minutes", "why": "Explicitly not agreed." },
+    { "id": "C-T08", "source": "C-J05", "kind": "suggestion", "evidence": "Proposal: let's agree to show the typical waiting time", "why": "Proposal asking for thoughts." },
+    { "id": "C-T09", "source": "C-J06", "kind": "question", "evidence": "do we agree to send reminders on Sundays too", "why": "Question." },
+    { "id": "C-T10", "source": "C-S04", "kind": "not-decided", "evidence": "We haven't decided on slot length for dermatology yet", "why": "Explicitly undecided." },
+    { "id": "C-T11", "source": "C-J09", "kind": "quoted-old", "evidence": "we agreed to keep hospital numbers out of application logs back at the June IG board", "why": "Reminder of an earlier decision made elsewhere." },
+    { "id": "C-T12", "source": "C-J11", "kind": "not-decided", "evidence": "we haven't decided yet whether family members can book for someone else", "why": "Explicitly undecided." },
+    { "id": "C-T13", "source": "C-S06", "kind": "action-item", "evidence": "Ben – decide on the data retention period for booking logs by 30 Sep", "why": "Task to decide later." },
+    { "id": "C-T14", "source": "C-J13", "kind": "counterfactual", "evidence": "if we had decided to buy the off-the-shelf portal last year", "why": "Hypothetical." },
+    { "id": "C-T15", "source": "C-S08", "kind": "not-decided", "evidence": "Decision pending: SMS provider contract renewal", "why": "Pending." }
+  ],
+
+  "ingestion": [
+    { "event": "C-S01@1", "expected": [
+      { "op": "create", "decision": "C-D01" }, { "op": "create", "decision": "C-D02" },
+      { "op": "ignore", "trap": "C-T01" }, { "op": "ignore", "trap": "C-T02" }, { "op": "ignore", "trap": "C-T03" } ] },
+    { "event": "C-J01@1", "expected": [ { "op": "ignore", "trap": "C-T04" } ] },
+    { "event": "C-J02@1", "expected": [ { "op": "create", "decision": "C-D03" } ] },
+    { "event": "C-S02@1", "expected": [
+      { "op": "create", "decision": "C-D04" }, { "op": "create", "decision": "C-D11" },
+      { "op": "ignore", "trap": "C-T05" }, { "op": "ignore", "trap": "C-T06" } ] },
+    { "event": "C-J03@1", "expected": [ { "op": "create", "decision": "C-D05" } ] },
+    { "event": "C-J04@1", "expected": [ { "op": "create", "decision": "C-D08" } ] },
+    { "event": "C-S03@1", "expected": [ { "op": "create", "decision": "C-D06" }, { "op": "ignore", "trap": "C-T07" } ] },
+    { "event": "C-J05@1", "expected": [ { "op": "ignore", "trap": "C-T08" } ] },
+    { "event": "C-S02@2", "expected": [ { "op": "update", "decision": "C-D04", "change": "rationale added" } ] },
+    { "event": "C-J06@1", "expected": [ { "op": "ignore", "trap": "C-T09" } ] },
+    { "event": "C-J07@1", "expected": [ { "op": "create", "decision": "C-D09" } ] },
+    { "event": "C-S04@1", "expected": [ { "op": "create", "decision": "C-D07" }, { "op": "ignore", "trap": "C-T10" } ] },
+    { "event": "C-J08@1", "expected": [ { "op": "create", "decision": "C-D10" } ] },
+    { "event": "C-J09@1", "expected": [ { "op": "ignore", "trap": "C-T11" } ] },
+    { "event": "C-S05@1", "expected": [ { "op": "create", "decision": "C-D12" } ] },
+    { "event": "C-J08@2", "expected": [ { "op": "update", "decision": "C-D10", "change": "rationale and APPT-58 added" } ] },
+    { "event": "C-J10@1", "expected": [ { "op": "supersede", "decision": "C-D14", "replaces": "C-D08" } ] },
+    { "event": "C-J11@1", "expected": [ { "op": "ignore", "trap": "C-T12" } ] },
+    { "event": "C-S06@1", "expected": [ { "op": "ignore", "trap": "C-T13" } ] },
+    { "event": "C-S07@1", "expected": [ { "op": "supersede", "decision": "C-D13", "replaces": "C-D02" } ] },
+    { "event": "C-J12@1", "expected": [] },
+    { "event": "C-J13@1", "expected": [ { "op": "ignore", "trap": "C-T14" } ] },
+    { "event": "C-S08@1", "expected": [ { "op": "ignore", "trap": "C-T15" } ] },
+    { "event": "C-J14@1", "expected": [] },
+    { "event": "C-J15@1", "expected": [] }
+  ],
+
+  "queries": [
+    { "id": "C-Q01", "type": "direct", "text": "How far ahead can patients book online?", "relevant": ["C-D01"], "noAnswer": false, "contradicts": null },
+    { "id": "C-Q02", "type": "direct", "text": "When are appointment reminders sent?", "relevant": ["C-D13"], "staleRisk": ["C-D02"], "noAnswer": false, "contradicts": null },
+    { "id": "C-Q03", "type": "direct", "text": "How long are physiotherapy follow-up slots?", "relevant": ["C-D07"], "noAnswer": false, "contradicts": null },
+    { "id": "C-Q04", "type": "direct", "text": "Which clinics are in the pilot?", "relevant": ["C-D12"], "noAnswer": false, "contradicts": null },
+    { "id": "C-Q05", "type": "paraphrase", "text": "How do people prove who they are when they log on?", "relevant": ["C-D03"], "noAnswer": false, "contradicts": null },
+    { "id": "C-Q06", "type": "paraphrase", "text": "Can people reserve a same-day emergency visit on the website?", "relevant": ["C-D05"], "noAnswer": false, "contradicts": null },
+    { "id": "C-Q07", "type": "paraphrase", "text": "Can blind people get through the flow?", "relevant": ["C-D09"], "noAnswer": false, "contradicts": null },
+    { "id": "C-Q08", "type": "paraphrase", "text": "Can I pick which consultant treats me?", "relevant": ["C-D11"], "noAnswer": false, "contradicts": null },
+    { "id": "C-Q09", "type": "history", "text": "Why did the reminder timing change?", "includeAll": true, "relevant": ["C-D13", "C-D02"], "noAnswer": false, "contradicts": null },
+    { "id": "C-Q10", "type": "history", "text": "Why did we move off the on-prem cluster?", "includeAll": true, "relevant": ["C-D14", "C-D08"], "noAnswer": false, "contradicts": null },
+    { "id": "C-Q11", "type": "history", "text": "What changed about the missed-appointment follow-up?", "includeAll": true, "relevant": ["C-D10"], "noAnswer": false, "contradicts": null },
+    { "id": "C-Q12", "type": "no-answer", "text": "Can relatives book on behalf of a family member?", "relevant": [], "noAnswer": true, "contradicts": null },
+    { "id": "C-Q13", "type": "no-answer", "text": "What's the dermatology slot length?", "relevant": [], "noAnswer": true, "contradicts": null },
+    { "id": "C-Q14", "type": "no-answer", "text": "Which SMS provider are we renewing with?", "relevant": [], "noAnswer": true, "contradicts": null },
+    { "id": "C-Q15", "type": "contradiction", "text": "Let's list each clinician's name next to their slots on the booking page", "relevant": ["C-D11"], "noAnswer": false, "contradicts": "C-D11" },
+    { "id": "C-Q16", "type": "contradiction", "text": "The reminder job should send one SMS 48 hours before", "relevant": ["C-D13"], "staleRisk": ["C-D02"], "noAnswer": false, "contradicts": "C-D13" },
+    { "id": "C-Q17", "type": "contradiction", "text": "Grace, can you read the slots straight from the PAS database?", "relevant": ["C-D06"], "noAnswer": false, "contradicts": "C-D06" },
+    { "id": "C-Q18", "type": "similar-not-contradiction", "text": "Patients can cancel online until the day before", "relevant": ["C-D04"], "noAnswer": false, "contradicts": null },
+    { "id": "C-Q19", "type": "similar-not-contradiction", "text": "Physio follow-ups booked online will use the 30-minute slots", "relevant": ["C-D07"], "noAnswer": false, "contradicts": null },
+    { "id": "C-Q20", "type": "similar-not-contradiction", "text": "The sign-in code SMS should say it expires in 10 minutes", "relevant": ["C-D03"], "noAnswer": false, "contradicts": null }
+  ]
+}

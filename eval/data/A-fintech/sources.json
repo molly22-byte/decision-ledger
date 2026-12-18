@@ -1,0 +1,2723 @@
+{
+  "project": {
+    "key": "A",
+    "name": "Fernbrook mobile banking app (fintech, software team)",
+    "jiraProject": "FERN",
+    "space": "FERN",
+    "site": "https://fernbrook.example.net"
+  },
+  "people": {
+    "priya": {
+      "accountId": "a-acc-priya",
+      "displayName": "Priya Raman"
+    },
+    "tomas": {
+      "accountId": "a-acc-tomas",
+      "displayName": "Tomás Ruiz"
+    },
+    "hannah": {
+      "accountId": "a-acc-hannah",
+      "displayName": "Hannah Okafor"
+    },
+    "dev": {
+      "accountId": "a-acc-dev",
+      "displayName": "Dev Malhotra"
+    },
+    "lena": {
+      "accountId": "a-acc-lena",
+      "displayName": "Lena Fischer"
+    },
+    "sam": {
+      "accountId": "a-acc-sam",
+      "displayName": "Sam Whitaker"
+    }
+  },
+  "sources": [
+    {
+      "key": "A-S01",
+      "version": 1,
+      "type": "confluence-page",
+      "id": "983041",
+      "title": "Architecture sync – 8 Sep",
+      "spaceKey": "FERN",
+      "author": {
+        "accountId": "a-acc-priya",
+        "displayName": "Priya Raman"
+      },
+      "date": "2026-09-08T15:20:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 1
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Architecture sync – 8 Sep"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Attendees: Priya, Tomás, Hannah, Dev, Ravi (platform, guest). Notes by Priya."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Good energy today, first sync with the full team since everyone is back from holidays. Hannah brought pastel de nata from the place near the office, "
+              },
+              {
+                "type": "text",
+                "text": "Tomás claims they are better in Lisbon which, fine. Agenda was the big three: ledger storage, the mobile framework, and auth migration."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "1. Ledger storage"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Tomás walked us through the options for the transactions ledger. We need double-entry, idempotent writes and the finance team wants to run reconciliation "
+              },
+              {
+                "type": "text",
+                "text": "reports with joins across accounts, transfers and fees. Ravi floated MongoDB again because the platform team already runs a cluster; nobody was keen and we moved on. "
+              },
+              {
+                "type": "text",
+                "text": "DynamoDB was also mentioned but the reporting story is painful."
+              }
+            ]
+          },
+          {
+            "type": "decisionList",
+            "attrs": {
+              "localId": "dl-0001"
+            },
+            "content": [
+              {
+                "type": "decisionItem",
+                "attrs": {
+                  "localId": "a-s01-db",
+                  "state": "DECIDED"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Use PostgreSQL for the transactions ledger (Tomás's call) because we need proper ACID transactions and joins for the reconciliation reports."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Tomás will set up the schema review with finance next week. Ravi is fine with this, platform can host managed Postgres too."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "2. Mobile framework"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "This took most of the hour. Hannah presented the spike results: React Native with the new architecture is fast enough on mid-range Android, "
+              },
+              {
+                "type": "text",
+                "text": "and we have two people who know it well. Native would be nicer for the card widgets but we dont have the headcount for two codebases. "
+              },
+              {
+                "type": "text",
+                "text": "After a lot of back and forth we agreed to build the app in React Native so that one squad can ship iOS and Android together."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Have we agreed to Kotlin Multiplatform for the home screen widgets, or is that still open? Hannah to check what the widget APIs need."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "3. Auth migration"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Context: back in March the old platform team decided to use Firebase Auth for the prototype – that's the legacy setup we're migrating off, not something we're keeping. "
+              },
+              {
+                "type": "text",
+                "text": "Tomás has a draft plan for moving users to our own OIDC provider, will share async."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Next steps"
+              }
+            ]
+          },
+          {
+            "type": "taskList",
+            "attrs": {
+              "localId": "tl-0002"
+            },
+            "content": [
+              {
+                "type": "taskItem",
+                "attrs": {
+                  "localId": "ti-0003",
+                  "state": "TODO"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Tomás – ledger schema review with finance"
+                  }
+                ]
+              },
+              {
+                "type": "taskItem",
+                "attrs": {
+                  "localId": "ti-0004",
+                  "state": "TODO"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Hannah – widget API investigation"
+                  }
+                ]
+              },
+              {
+                "type": "taskItem",
+                "attrs": {
+                  "localId": "ti-0005",
+                  "state": "TODO"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Priya – book next sync"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "A-J01",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "10101",
+      "issueKey": "FERN-101",
+      "author": {
+        "accountId": "a-acc-dev",
+        "displayName": "Dev Malhotra"
+      },
+      "date": "2026-09-10T09:05:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Summary of the bank linking options so far, for the record:"
+              }
+            ]
+          },
+          {
+            "type": "bulletList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Plaid – good EU coverage for our launch markets (DE, NL, IE), sandbox is decent, pricing per linked account"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "TrueLayer – strongest in the UK, better payments initiation, but UK isnt in the launch plan"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Building on raw PSD2 APIs ourselves – lol no"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Should we pick one before sprint planning on Monday? Otherwise this slips another two weeks. "
+              },
+              {
+                "type": "mention",
+                "attrs": {
+                  "id": "acc-tom-s-ruiz",
+                  "text": "@Tomás Ruiz"
+                }
+              },
+              {
+                "type": "text",
+                "text": " you did the sandbox tests, what do you think"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "A-J02",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "10102",
+      "issueKey": "FERN-101",
+      "author": {
+        "accountId": "a-acc-tomas",
+        "displayName": "Tomás Ruiz"
+      },
+      "date": "2026-09-12T16:42:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Sorry for slow reply, was stuck in the ledger schema stuff."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "ok lets go with Plaid for bank linking then, the sandbox tests went fine and their EU coverage is good enough for the launch markets. "
+              },
+              {
+                "type": "text",
+                "text": "I'll create the subtasks for the link flow + webhook handling. TrueLayer can be a later thing if we ever do UK."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "A-S02",
+      "version": 1,
+      "type": "confluence-page",
+      "id": "983077",
+      "title": "Security & compliance review – 15 Sep",
+      "spaceKey": "FERN",
+      "author": {
+        "accountId": "a-acc-lena",
+        "displayName": "Lena Fischer"
+      },
+      "date": "2026-09-15T13:10:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 1
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Security & compliance review – 15 Sep"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Attendees: "
+              },
+              {
+                "type": "mention",
+                "attrs": {
+                  "id": "acc-lena-fischer",
+                  "text": "@Lena Fischer"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "mention",
+                "attrs": {
+                  "id": "acc-tom-s-ruiz",
+                  "text": "@Tomás Ruiz"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "mention",
+                "attrs": {
+                  "id": "acc-hannah-okafor",
+                  "text": "@Hannah Okafor"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "mention",
+                "attrs": {
+                  "id": "acc-dev-malhotra",
+                  "text": "@Dev Malhotra"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Apologies from Sam (dentist, poor guy)."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Quick one this week because the pen test kickoff ate half the morning. Main topics were strong customer authentication for transfers, "
+              },
+              {
+                "type": "text",
+                "text": "how we handle card data on the device and whether we need jailbreak detection for the first release."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Strong customer authentication"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Recap for anyone who missed the PSD2 workshop: for remote payments we need two independent factors and the bank partner will audit this before go-live. "
+              },
+              {
+                "type": "text",
+                "text": "Hannah confirmed Face ID / fingerprint prompts are already in the design system so the UX cost is small. Dev was worried about friction for small top-ups, "
+              },
+              {
+                "type": "text",
+                "text": "which is fair, so the threshold matters more than the mechanism."
+              }
+            ]
+          },
+          {
+            "type": "decisionList",
+            "attrs": {
+              "localId": "dl-0006"
+            },
+            "content": [
+              {
+                "type": "decisionItem",
+                "attrs": {
+                  "localId": "a-s02-bio",
+                  "state": "DECIDED"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Require biometric re-authentication for transfers above €250."
+                  }
+                ]
+              },
+              {
+                "type": "decisionItem",
+                "attrs": {
+                  "localId": "a-s02-jb",
+                  "state": "UNDECIDED"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Root/jailbreak detection in v1?"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Card data on device"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Long discussion here. The checkout team asked (again) if they can keep the card number locally to pre-fill the payment sheet. "
+              },
+              {
+                "type": "text",
+                "text": "We will not store full card numbers on the device, only the processor tokens, because that keeps the app out of PCI DSS scope. "
+              },
+              {
+                "type": "text",
+                "text": "Tomás will double check the token format with the processor, they changed it in their last API version iirc."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Lena also pointed out that screenshots of the card details screen are currently allowed on Android, need a "
+              },
+              {
+                "type": "text",
+                "text": "FLAG_SECURE",
+                "marks": [
+                  {
+                    "type": "code"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " on that activity. Not a decision, just a bug, ticket to follow."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Jailbreak detection"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "No conclusion. Tomás thinks it is security theatre on iOS, Lena thinks the bank partner will ask for it anyway. "
+              },
+              {
+                "type": "text",
+                "text": "We'll revisit when the partner sends their mobile security questionnaire."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Actions"
+              }
+            ]
+          },
+          {
+            "type": "taskList",
+            "attrs": {
+              "localId": "tl-0007"
+            },
+            "content": [
+              {
+                "type": "taskItem",
+                "attrs": {
+                  "localId": "ti-0008",
+                  "state": "TODO"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Tomás – confirm token format with processor"
+                  }
+                ]
+              },
+              {
+                "type": "taskItem",
+                "attrs": {
+                  "localId": "ti-0009",
+                  "state": "TODO"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Hannah – FLAG_SECURE on card details activity"
+                  }
+                ]
+              },
+              {
+                "type": "taskItem",
+                "attrs": {
+                  "localId": "ti-0010",
+                  "state": "TODO"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Lena – chase the partner questionnaire"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "A-J03",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "10140",
+      "issueKey": "FERN-118",
+      "author": {
+        "accountId": "a-acc-hannah",
+        "displayName": "Hannah Okafor"
+      },
+      "date": "2026-09-18T11:30:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Update after the call with Tomás and Dev:"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "We've decided to use LaunchDarkly for feature flags since the homegrown toggles broke twice in August and nobody wants to maintain them. "
+              },
+              {
+                "type": "text",
+                "text": "Trial account is set up, I'll migrate the three existing flags this sprint."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "(also, whoever named the old flag "
+              },
+              {
+                "type": "text",
+                "text": "new_new_onboarding_v2",
+                "marks": [
+                  {
+                    "type": "code"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " – I will find you)"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "A-S03",
+      "version": 1,
+      "type": "confluence-page",
+      "id": "983102",
+      "title": "Mobile release process",
+      "spaceKey": "FERN",
+      "author": {
+        "accountId": "a-acc-sam",
+        "displayName": "Sam Whitaker"
+      },
+      "date": "2026-09-22T10:00:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 1
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Mobile release process"
+              }
+            ]
+          },
+          {
+            "type": "panel",
+            "attrs": {
+              "panelType": "info"
+            },
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Owner: Sam Whitaker. This page describes how we get builds from main into the App Store and Play Store. Comments welcome!"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Why a release train"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Up to now we shipped whenever something felt ready, which meant three hotfix releases in August and one very long Friday night "
+              },
+              {
+                "type": "text",
+                "text": "(thanks again Hannah). App store review adds 1-2 days of uncertainty so we need a predictable rhythm."
+              }
+            ]
+          },
+          {
+            "type": "decisionList",
+            "attrs": {
+              "localId": "dl-0011"
+            },
+            "content": [
+              {
+                "type": "decisionItem",
+                "attrs": {
+                  "localId": "a-s03-train",
+                  "state": "DECIDED"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Release train every second Tuesday because two weeks gives QA a full regression cycle."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "How it works"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "attrs": {
+              "order": 1
+            },
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Branch cut on the Thursday before the train"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "QA regression on the release branch (manual + Detox suite)"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Submit to stores Monday, release Tuesday with phased rollout at 10%"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Hotfixes only for P1 issues, everything else waits for the next train"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Suggestion (not agreed to yet): a 48h code freeze before each train. I think it would help but devs hate freezes so lets discuss at retro."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Also for the record we agreed to disagree on whether release notes should have emojis 😂 Hannah is wrong."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Checklist"
+              }
+            ]
+          },
+          {
+            "type": "codeBlock",
+            "attrs": {
+              "language": "text"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "1. bump version + build number\n2. changelog\n3. smoke test on 3 devices\n4. phased rollout 10% -> 50% -> 100%"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "A-J04",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "10161",
+      "issueKey": "FERN-133",
+      "author": {
+        "accountId": "a-acc-hannah",
+        "displayName": "Hannah Okafor"
+      },
+      "date": "2026-09-24T14:15:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "mention",
+                "attrs": {
+                  "id": "acc-sam-whitaker",
+                  "text": "@Sam Whitaker"
+                }
+              },
+              {
+                "type": "text",
+                "text": " re your question about Crashlytics vs Sentry – fine by me, Sentry it is for crash reporting. It already integrates with React Native and the team knows it from the last job. I'll wire it up this sprint."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "A-S02",
+      "version": 2,
+      "type": "confluence-page",
+      "id": "983077",
+      "title": "Security & compliance review – 15 Sep",
+      "spaceKey": "FERN",
+      "author": {
+        "accountId": "a-acc-lena",
+        "displayName": "Lena Fischer"
+      },
+      "date": "2026-09-29T08:45:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 1
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Security & compliance review – 15 Sep"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Attendees: "
+              },
+              {
+                "type": "mention",
+                "attrs": {
+                  "id": "acc-lena-fischer",
+                  "text": "@Lena Fischer"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "mention",
+                "attrs": {
+                  "id": "acc-tom-s-ruiz",
+                  "text": "@Tomás Ruiz"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "mention",
+                "attrs": {
+                  "id": "acc-hannah-okafor",
+                  "text": "@Hannah Okafor"
+                }
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "mention",
+                "attrs": {
+                  "id": "acc-dev-malhotra",
+                  "text": "@Dev Malhotra"
+                }
+              },
+              {
+                "type": "text",
+                "text": ". Apologies from Sam (dentist, poor guy)."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Quick one this week because the pen test kickoff ate half the morning. Main topics were strong customer authentication for transfers, "
+              },
+              {
+                "type": "text",
+                "text": "how we handle card data on the device and whether we need jailbreak detection for the first release."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Strong customer authentication"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Recap for anyone who missed the PSD2 workshop: for remote payments we need two independent factors and the bank partner will audit this before go-live. "
+              },
+              {
+                "type": "text",
+                "text": "Hannah confirmed Face ID / fingerprint prompts are already in the design system so the UX cost is small. Dev was worried about friction for small top-ups, "
+              },
+              {
+                "type": "text",
+                "text": "which is fair, so the threshold matters more than the mechanism."
+              }
+            ]
+          },
+          {
+            "type": "decisionList",
+            "attrs": {
+              "localId": "dl-0012"
+            },
+            "content": [
+              {
+                "type": "decisionItem",
+                "attrs": {
+                  "localId": "a-s02-bio",
+                  "state": "DECIDED"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Require biometric re-authentication for transfers above €250 because PSD2 strong customer authentication requires it for remote payments."
+                  }
+                ]
+              },
+              {
+                "type": "decisionItem",
+                "attrs": {
+                  "localId": "a-s02-jb",
+                  "state": "UNDECIDED"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Root/jailbreak detection in v1?"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Card data on device"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Long discussion here. The checkout team asked (again) if they can keep the card number locally to pre-fill the payment sheet. "
+              },
+              {
+                "type": "text",
+                "text": "We will not store full card numbers on the device, only the processor tokens, because that keeps the app out of PCI DSS scope. "
+              },
+              {
+                "type": "text",
+                "text": "Tomás will double check the token format with the processor, they changed it in their last API version iirc."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Lena also pointed out that screenshots of the card details screen are currently allowed on Android, need a "
+              },
+              {
+                "type": "text",
+                "text": "FLAG_SECURE",
+                "marks": [
+                  {
+                    "type": "code"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " on that activity. Not a decision, just a bug, ticket to follow."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Jailbreak detection"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "No conclusion. Tomás thinks it is security theatre on iOS, Lena thinks the bank partner will ask for it anyway. "
+              },
+              {
+                "type": "text",
+                "text": "We'll revisit when the partner sends their mobile security questionnaire."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Actions"
+              }
+            ]
+          },
+          {
+            "type": "taskList",
+            "attrs": {
+              "localId": "tl-0013"
+            },
+            "content": [
+              {
+                "type": "taskItem",
+                "attrs": {
+                  "localId": "ti-0014",
+                  "state": "TODO"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Tomás – confirm token format with processor"
+                  }
+                ]
+              },
+              {
+                "type": "taskItem",
+                "attrs": {
+                  "localId": "ti-0015",
+                  "state": "TODO"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Hannah – FLAG_SECURE on card details activity"
+                  }
+                ]
+              },
+              {
+                "type": "taskItem",
+                "attrs": {
+                  "localId": "ti-0016",
+                  "state": "TODO"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Lena – chase the partner questionnaire"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "A-S04",
+      "version": 1,
+      "type": "confluence-page",
+      "id": "983140",
+      "title": "API guidelines v2",
+      "spaceKey": "FERN",
+      "author": {
+        "accountId": "a-acc-tomas",
+        "displayName": "Tomás Ruiz"
+      },
+      "date": "2026-09-29T17:30:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 1
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "API guidelines v2"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "This replaces the old \"API conventions\" page which was mostly copied from the platform team and half of it no longer applies. "
+              },
+              {
+                "type": "text",
+                "text": "Please read before opening a PR that touches the gateway."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Versioning"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "We have app versions in the field that we can't force-upgrade for weeks (store review, users who never update...). "
+              },
+              {
+                "type": "text",
+                "text": "Breaking a response shape on /v1 in July took down the transactions screen for 4% of users for two days. "
+              },
+              {
+                "type": "text",
+                "text": "So: from now on every new endpoint lives under /v2 and /v1 is frozen – no more breaking changes there, bug fixes only."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Naming"
+              }
+            ]
+          },
+          {
+            "type": "bulletList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Plural nouns for collections (/accounts, /transfers)"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "camelCase JSON fields"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "ISO 8601 timestamps in UTC, always with Z"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Errors"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Use the problem+json format. Example:"
+              }
+            ]
+          },
+          {
+            "type": "codeBlock",
+            "attrs": {
+              "language": "json"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"type\": \"https://fernbrook.example.net/errors/insufficient-funds\",\n  \"title\": \"Insufficient funds\",\n  \"status\": 422\n}"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Questions to Tomás or in #fern-backend."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "A-J05",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "10188",
+      "issueKey": "FERN-142",
+      "author": {
+        "accountId": "a-acc-dev",
+        "displayName": "Dev Malhotra"
+      },
+      "date": "2026-10-01T10:20:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Talked to the processor's solutions engineer this morning, their freeze/unfreeze endpoint is still \"coming soon\" which in my experience means anything from 3 weeks to never 🙃"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Decision: card freeze toggle moves to 1.2, not 1.1."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "I've moved the ticket in the roadmap. Marketing know, they werent planning to push it hard in 1.1 anyway."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "A-J06",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "10190",
+      "issueKey": "FERN-142",
+      "author": {
+        "accountId": "a-acc-sam",
+        "displayName": "Sam Whitaker"
+      },
+      "date": "2026-10-02T08:55:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Makes sense. Do we agree to test freeze on both platforms in the same cycle or iOS first? Asking because the Android emulator for the processor sandbox is flaky."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Also happy friday-eve everyone"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "A-J05",
+      "version": 2,
+      "type": "jira-comment",
+      "id": "10188",
+      "issueKey": "FERN-142",
+      "author": {
+        "accountId": "a-acc-dev",
+        "displayName": "Dev Malhotra"
+      },
+      "date": "2026-10-06T09:12:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Talked to the processor's solutions engineer this morning, their freeze/unfreeze endpoint is still \"coming soon\" which in my experience means anything from 3 weeks to never 🙃"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Decision: card freeze toggle moves to 1.2, not 1.1, because the processor's freeze API isn't live until November (see FERN-150)."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "I've moved the ticket in the roadmap. Marketing know, they werent planning to push it hard in 1.1 anyway."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "A-J07",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "10202",
+      "issueKey": "FERN-118",
+      "author": {
+        "accountId": "a-acc-tomas",
+        "displayName": "Tomás Ruiz"
+      },
+      "date": "2026-10-08T13:00:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "LaunchDarkly migration looks good, the three flags are moved."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Proposal: let's agree to retire the homegrown toggle table by end of Q4 so nobody adds new flags there by accident. Thoughts?"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "A-S05",
+      "version": 1,
+      "type": "confluence-page",
+      "id": "983177",
+      "title": "Push notifications spike – results",
+      "spaceKey": "FERN",
+      "author": {
+        "accountId": "a-acc-hannah",
+        "displayName": "Hannah Okafor"
+      },
+      "date": "2026-10-13T15:00:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 1
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Push notifications spike – results"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "TL;DR at the bottom if you just want the answer."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "What we tried"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Two days with OneSignal and two days calling FCM (Android) and APNs (iOS) directly from our notification service. "
+              },
+              {
+                "type": "text",
+                "text": "Both work. OneSignal has a nicer dashboard and segmentation, which marketing liked in the demo. "
+              },
+              {
+                "type": "text",
+                "text": "But their EU data residency add-on is priced for much bigger companies than us, and without it Lena says no (transaction amounts in pushes = personal data)."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Direct FCM/APNs was less work than I expected – maybe 3 days to production quality incl. retries and token cleanup. "
+              },
+              {
+                "type": "text",
+                "text": "We only need basic pushes for now: transfer received, card used, login from new device."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Numbers"
+              }
+            ]
+          },
+          {
+            "type": "bulletList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Delivery latency p50: OneSignal 1.9s, direct 1.4s"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Cost at 50k MAU: OneSignal + residency ≈ €1,100/month, direct ≈ €0"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Effort: OneSignal 1 day, direct 3 days"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "TL;DR"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Final answer: OneSignal is out, we send push notifications through FCM and APNs directly, since the residency add-on costs too much and we only need basic pushes. "
+              },
+              {
+                "type": "text",
+                "text": "Marketing can have segmentation later via the CRM tool."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "A-J08",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "10215",
+      "issueKey": "FERN-160",
+      "author": {
+        "accountId": "a-acc-lena",
+        "displayName": "Lena Fischer"
+      },
+      "date": "2026-10-14T09:40:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Reviewed the onboarding analytics events. Reminder that we agreed to keep PII out of analytics events back at the August privacy review, "
+              },
+              {
+                "type": "text",
+                "text": "so "
+              },
+              {
+                "type": "text",
+                "text": "email",
+                "marks": [
+                  {
+                    "type": "code"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "text",
+                "text": "phone",
+                "marks": [
+                  {
+                    "type": "code"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " in the "
+              },
+              {
+                "type": "text",
+                "text": "signup_completed",
+                "marks": [
+                  {
+                    "type": "code"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " event have to go. Hashing is not enough."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "A-S06",
+      "version": 1,
+      "type": "confluence-page",
+      "id": "983215",
+      "title": "Q4 planning – 20 Oct",
+      "spaceKey": "FERN",
+      "author": {
+        "accountId": "a-acc-dev",
+        "displayName": "Dev Malhotra"
+      },
+      "date": "2026-10-20T16:00:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 1
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Q4 planning – 20 Oct"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Present: whole team + Marta from finance for the first half. Long one, grab a coffee."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Goals for Q4"
+              }
+            ]
+          },
+          {
+            "type": "orderedList",
+            "attrs": {
+              "order": 1
+            },
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Public launch in DE and NL (target 1 Dec)"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Card freeze + card controls"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Bank linking GA"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Get crash-free sessions above 99.5%"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Device support"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Hannah pulled analytics from the beta: under 3% of testers are on iOS 15 or Android 9 and older. Supporting them costs us the legacy keychain workaround "
+              },
+              {
+                "type": "text",
+                "text": "and two extra devices in the QA lab. Marta asked if this hurts the launch numbers – Dev thinks no, the target segment skews to newer phones."
+              }
+            ]
+          },
+          {
+            "type": "decisionList",
+            "attrs": {
+              "localId": "dl-0017"
+            },
+            "content": [
+              {
+                "type": "decisionItem",
+                "attrs": {
+                  "localId": "a-s06-os",
+                  "state": "DECIDED"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Minimum supported OS versions are iOS 16 and Android 10, since under 3% of beta users are on older versions and dropping them removes the legacy keychain workarounds."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Scope cuts"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "We haven't decided on dark mode for v1 yet – design wants it, engineering says two sprints. Parking it until the launch date is confirmed. "
+              },
+              {
+                "type": "text",
+                "text": "Widgets are definately out of Q4."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Risks"
+              }
+            ]
+          },
+          {
+            "type": "bulletList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Bank partner audit could slip"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Processor freeze API timing (see FERN-150)"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Only one person knows the ledger reconciliation job – bus factor 1"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "A-J09",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "10231",
+      "issueKey": "FERN-133",
+      "author": {
+        "accountId": "a-acc-sam",
+        "displayName": "Sam Whitaker"
+      },
+      "date": "2026-10-20T18:22:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Sentry quota hit 80% already this month lol, the beta crash on the transfers screen is very chatty. "
+              },
+              {
+                "type": "mention",
+                "attrs": {
+                  "id": "acc-hannah-okafor",
+                  "text": "@Hannah Okafor"
+                }
+              },
+              {
+                "type": "text",
+                "text": " do we need to bump the plan or can we sample?"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "A-J10",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "10244",
+      "issueKey": "FERN-118",
+      "author": {
+        "accountId": "a-acc-priya",
+        "displayName": "Priya Raman"
+      },
+      "date": "2026-10-27T12:05:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Bad news on the flags front. Procurement won't sign the LaunchDarkly contract – the annual minimum is way over our tooling budget and they want a 2 year commitment."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Talked it through with Hannah and Tomás: we decided to switch feature flags to Firebase Remote Config instead of LaunchDarkly, because the annual minimum is over budget and Remote Config is free at our scale. "
+              },
+              {
+                "type": "text",
+                "text": "Hannah estimates 2 days to move the flags back out. Sorry Hannah 😬"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "A-J11",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "10249",
+      "issueKey": "FERN-171",
+      "author": {
+        "accountId": "a-acc-dev",
+        "displayName": "Dev Malhotra"
+      },
+      "date": "2026-10-28T10:10:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Design shared the dark mode mocks, they look great. To be clear for the people watching this ticket: we haven't decided yet whether dark mode makes v1. Depends on the launch date."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "A-S07",
+      "version": 1,
+      "type": "confluence-page",
+      "id": "983260",
+      "title": "Retro – Sprint 22 (3 Nov)",
+      "spaceKey": "FERN",
+      "author": {
+        "accountId": "a-acc-priya",
+        "displayName": "Priya Raman"
+      },
+      "date": "2026-11-03T16:30:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 1
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Retro – Sprint 22"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Format: start / stop / continue. Sam ran it, Priya took notes. Snacks: Dev's homemade brownies (10/10)."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "What went well"
+              }
+            ]
+          },
+          {
+            "type": "bulletList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Plaid link flow shipped to beta without drama"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Crash-free sessions up to 99.3%"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "New Detox suite caught two regressions before release"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "What didn't"
+              }
+            ]
+          },
+          {
+            "type": "bulletList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Tuesday train collided with the bank partner maintenance window AGAIN (third time) – transfers were down during our phased rollout"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Fixes for small bugs waited up to two weeks for the next train, support is unhappy"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Someone wrote \"we decided to ship on Fridays\" in the old runbook – we never did, please ignore that page"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Changes"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Sam proposed going weekly and moving off Tuesdays. Long discussion about QA capacity, Sam thinks the Detox suite makes weekly regression possible now."
+              }
+            ]
+          },
+          {
+            "type": "decisionList",
+            "attrs": {
+              "localId": "dl-0018"
+            },
+            "content": [
+              {
+                "type": "decisionItem",
+                "attrs": {
+                  "localId": "a-s07-train",
+                  "state": "DECIDED"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Release train moves to weekly, every Thursday, starting 12 Nov, replacing the biweekly Tuesday train because Tuesday releases kept colliding with the bank partner's maintenance window and small fixes waited too long."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Actions"
+              }
+            ]
+          },
+          {
+            "type": "taskList",
+            "attrs": {
+              "localId": "tl-0019"
+            },
+            "content": [
+              {
+                "type": "taskItem",
+                "attrs": {
+                  "localId": "ti-0020",
+                  "state": "TODO"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Sam – update the release process page"
+                  }
+                ]
+              },
+              {
+                "type": "taskItem",
+                "attrs": {
+                  "localId": "ti-0021",
+                  "state": "TODO"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Lena – decide on the KYC vendor by 14 Nov"
+                  }
+                ]
+              },
+              {
+                "type": "taskItem",
+                "attrs": {
+                  "localId": "ti-0022",
+                  "state": "TODO"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Priya – tell support about the new cadence"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "A-J12",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "10262",
+      "issueKey": "FERN-150",
+      "author": {
+        "accountId": "a-acc-tomas",
+        "displayName": "Tomás Ruiz"
+      },
+      "date": "2026-11-04T09:30:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Processor confirmed the freeze endpoint goes live in production on 18 Nov. Sandbox already has it. I'll pick up the backend part of FERN-142 next sprint."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "A-J13",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "10270",
+      "issueKey": "FERN-101",
+      "author": {
+        "accountId": "a-acc-lena",
+        "displayName": "Lena Fischer"
+      },
+      "date": "2026-11-06T11:11:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Not to reopen old wounds but if we had decided to go with TrueLayer we'd have UK open banking already and the partner keeps asking about UK. Just saying, for the 2027 planning."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "A-J14",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "10288",
+      "issueKey": "FERN-160",
+      "author": {
+        "accountId": "a-acc-hannah",
+        "displayName": "Hannah Okafor"
+      },
+      "date": "2026-11-12T19:40:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "First Thursday train went out with the onboarding fix 🎉 phased rollout at 10%, no crashes so far. Will bump to 50% tomorrow morning if it stays quiet."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "A-S08",
+      "version": 1,
+      "type": "confluence-page",
+      "id": "983301",
+      "title": "Vendor review – KYC",
+      "spaceKey": "FERN",
+      "author": {
+        "accountId": "a-acc-lena",
+        "displayName": "Lena Fischer"
+      },
+      "date": "2026-11-17T10:00:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 1
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Vendor review – KYC"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Comparing identity verification vendors for the public launch. Still collecting quotes, so this page is a working draft."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Decision pending: ",
+                "marks": [
+                  {
+                    "type": "strong"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "KYC vendor (Onfido vs Veriff), Lena to compare pricing and German-language support."
+              }
+            ]
+          },
+          {
+            "type": "bulletList",
+            "content": [
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Onfido – good SDK, NFC passport reading, pricier"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "listItem",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Veriff – cheaper per check, video-based, slightly higher drop-off in their own case studies"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "decisionList",
+            "attrs": {
+              "localId": "dl-0023"
+            },
+            "content": [
+              {
+                "type": "decisionItem",
+                "attrs": {
+                  "localId": "a-s08-kyc",
+                  "state": "UNDECIDED"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Pick Veriff as the KYC vendor"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "We haven't agreed on anything with either vendor and legal still needs to review both DPAs. "
+              },
+              {
+                "type": "text",
+                "text": "Do not quote prices from this page externally.",
+                "marks": [
+                  {
+                    "type": "em"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "A-J15",
+      "version": 1,
+      "type": "jira-comment",
+      "id": "10301",
+      "issueKey": "FERN-142",
+      "author": {
+        "accountId": "a-acc-sam",
+        "displayName": "Sam Whitaker"
+      },
+      "date": "2026-11-19T15:45:00.000Z",
+      "adf": {
+        "version": 1,
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Card freeze verified on iOS 16, iOS 18, Android 10 and Android 15 against the live processor endpoint. Unfreeze takes ~2s on Android, acceptable. Closing this one, thanks all!"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -9,6 +9,7 @@
  */
 
 import { extractKeywords, stem } from '../model/keywords.js';
+import { isGenericTerm } from '../model/conflict.js';
 
 // How much each kind of hit is worth. Tags are curated, so they count most.
 const WEIGHT_TAG = 3;
@@ -141,6 +142,62 @@ export function filterByStatus(ranked, allDecisions, { includeAll = false, limit
   const hiddenCount = ranked.filter((d) => d.status !== 'active' && d.status !== 'superseded').length;
 
   return { decisions, superseded, hiddenCount };
+}
+
+/**
+ * Picks the decisions a conflict check should judge, from ranked search
+ * matches (best first):
+ *   - active decisions are kept;
+ *   - a superseded match is swapped for the decision that replaced it (if that
+ *     one is active), remembering the old one so the verdict can explain it;
+ *   - dismissed and proposed decisions are ignored;
+ *   - every decision appears at most once, in the order it was first reached.
+ *
+ * @param {object[]} ranked        best match first (from rankDecisions)
+ * @param {object[]} allDecisions  to look up replacements by id
+ * @param {number}   [max=10]
+ * @returns {{decision: object, replaced: object|null}[]}
+ */
+export function conflictCandidates(ranked, allDecisions, max = 10, queryTerms = []) {
+  // Topic words of the query that this decision (or the old one it replaced)
+  // contains, ignoring everyday words; used to drop weak "related" matches.
+  const topicTerms = queryTerms.filter((t) => !isGenericTerm(t));
+  const matchedTerms = (...ds) => topicTerms.filter((t) => ds.some((d) => d && keywordScore(d, [t]) > 0));
+
+  const byId = new Map(allDecisions.map((d) => [d.id, d]));
+  const out = [];
+  const seen = new Set();
+  for (const d of ranked) {
+    let current = null;
+    let replaced = null;
+    if (d.status === 'active') current = d;
+    else if (d.status === 'superseded' && d.supersededBy) {
+      // Follow the chain (A replaced by B replaced by C) to the active end.
+      let next = byId.get(d.supersededBy);
+      const visited = new Set([d.id]);
+      while (next && next.status === 'superseded' && next.supersededBy && !visited.has(next.id)) {
+        visited.add(next.id);
+        next = byId.get(next.supersededBy);
+      }
+      if (next && next.status === 'active') {
+        current = next;
+        replaced = d;
+      }
+    }
+    if (!current) continue;
+    const existing = out.find((c) => c.decision.id === current.id);
+    if (existing) {
+      if (!existing.replaced && replaced) {
+        existing.replaced = replaced;
+        existing.matchedTerms = matchedTerms(current, replaced);
+      }
+      continue;
+    }
+    if (seen.size >= max) continue;
+    seen.add(current.id);
+    out.push({ decision: current, replaced, matchedTerms: matchedTerms(current, replaced) });
+  }
+  return out;
 }
 
 /**

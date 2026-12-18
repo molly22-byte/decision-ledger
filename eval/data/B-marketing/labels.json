@@ -1,0 +1,216 @@
+{
+  "project": "B",
+  "name": "Brewly smart kettle launch campaign (marketing team)",
+  "split": "dev",
+  "conventions": "See eval/README.md.",
+
+  "decisions": [
+    {
+      "id": "B-D01", "source": "B-S01", "wording": "native",
+      "evidence": ["Launch date is Thursday 15 October"],
+      "title": "Launch date is Thursday 15 October",
+      "rationale": "Lines up with the autumn buying season and the HomeHaus catalogue",
+      "decidedBy": "Maya Chen", "date": "2026-08-04",
+      "tags": ["launch-date", "timing"], "affects": [],
+      "status": "superseded", "supersededBy": "B-D13",
+      "notes": "Page by Jonas; the item says Maya signed off."
+    },
+    {
+      "id": "B-D02", "source": "B-S01", "wording": "phrase",
+      "evidence": ["we agreed to price the kettle at €129 at launch"],
+      "title": "Price the kettle at €129 at launch",
+      "rationale": "Undercuts the main competitor by €20 without going below the margin floor",
+      "decidedBy": "Jonas Berg", "date": "2026-08-04",
+      "tags": ["pricing", "price", "launch"], "affects": [],
+      "status": "proposed"
+    },
+    {
+      "id": "B-D03", "source": "B-J02", "wording": "indirect",
+      "evidence": ["TikTok and Instagram it is for paid social, Facebook is out"],
+      "title": "Paid social runs on TikTok and Instagram; no Facebook",
+      "rationale": "CPMs for under-35s are half and that's where the coffee crowd is",
+      "decidedBy": "Maya Chen", "date": "2026-08-10",
+      "tags": ["paid-social", "tiktok", "instagram"], "affects": ["BREW-12"],
+      "status": "proposed"
+    },
+    {
+      "id": "B-D04", "source": "B-S02", "wording": "native",
+      "evidence": ["Campaign tagline is \"Boil less. Taste more.\""],
+      "title": "Campaign tagline is \"Boil less. Taste more.\"",
+      "rationale": "It scored highest in the consumer test with 41% first preference",
+      "decidedBy": "Aisha Bello", "date": "2026-08-18",
+      "tags": ["tagline", "messaging", "creative"], "affects": [],
+      "status": "active",
+      "notes": "v1 had no rationale; the page edit on 1 Sep added it (expected op: update)."
+    },
+    {
+      "id": "B-D05", "source": "B-J03", "wording": "phrase",
+      "evidence": ["no creator gets paid more than €2,000 per post"],
+      "title": "No creator gets paid more than €2,000 per post",
+      "rationale": "We'd rather have 30 micro creators than 3 big names",
+      "decidedBy": "Aisha Bello", "date": "2026-08-20",
+      "tags": ["creators", "influencers", "budget"], "affects": ["BREW-20"],
+      "status": "proposed"
+    },
+    {
+      "id": "B-D06", "source": "B-S03", "wording": "indirect",
+      "evidence": ["Going with Studio Nord for the launch film"],
+      "title": "Studio Nord makes the launch film",
+      "rationale": "Lowest serious quote and they can deliver the final cut by 20 Sep",
+      "decidedBy": "Kenji Watanabe", "date": "2026-08-25",
+      "tags": ["launch-film", "agency", "video"], "affects": [],
+      "status": "proposed"
+    },
+    {
+      "id": "B-D07", "source": "B-S04", "wording": "native",
+      "evidence": ["Launch markets are Germany and Austria only"],
+      "title": "Launch markets are Germany and Austria only; Switzerland waits until 2027",
+      "rationale": "CHF pricing and the Swiss distributor contract aren't ready",
+      "decidedBy": "Carlos Mendes", "date": "2026-09-08",
+      "tags": ["markets", "germany", "austria"], "affects": [],
+      "status": "active"
+    },
+    {
+      "id": "B-D08", "source": "B-J04", "wording": "phrase",
+      "evidence": ["We've decided to use HubSpot for the launch emails"],
+      "title": "Use HubSpot for the launch emails",
+      "rationale": "The CRM data is already there and sales can see opens",
+      "decidedBy": "Jonas Berg", "date": "2026-08-27",
+      "tags": ["email", "hubspot"], "affects": ["BREW-25"],
+      "status": "superseded", "supersededBy": "B-D14"
+    },
+    {
+      "id": "B-D09", "source": "B-J07", "wording": "indirect",
+      "evidence": ["embargo lifts at 9:00 CET on launch day then"],
+      "title": "Press embargo lifts at 9:00 CET on launch day",
+      "rationale": "6am is too early for the German trade press",
+      "decidedBy": "Kenji Watanabe", "date": "2026-09-04",
+      "tags": ["press", "embargo", "pr"], "affects": ["BREW-31"],
+      "status": "proposed"
+    },
+    {
+      "id": "B-D10", "source": "B-J08", "wording": "phrase",
+      "evidence": ["the landing page goes live one week before launch with a waitlist form"],
+      "title": "Landing page goes live one week before launch with a waitlist form",
+      "rationale": "HomeHaus wants sign-up numbers for the reorder forecast",
+      "decidedBy": "Aisha Bello", "date": "2026-09-10",
+      "tags": ["landing-page", "waitlist", "website"], "affects": ["BREW-40", "BREW-44"],
+      "status": "proposed",
+      "notes": "v1 had no rationale; the comment edit on 17 Sep added the reason and BREW-44 (expected op: update)."
+    },
+    {
+      "id": "B-D11", "source": "B-S02", "wording": "phrase",
+      "evidence": ["We will not run comparative ads that name competitors"],
+      "title": "No comparative ads that name competitors",
+      "rationale": "Legal says the claims need independent lab data we don't have",
+      "decidedBy": "Aisha Bello", "date": "2026-08-18",
+      "tags": ["advertising", "legal", "competitors"], "affects": [],
+      "status": "proposed"
+    },
+    {
+      "id": "B-D12", "source": "B-S04", "wording": "indirect",
+      "evidence": ["Retail partner for launch is HomeHaus only"],
+      "title": "HomeHaus is the only retail partner at launch; Kitchenly and marketplaces wait until January",
+      "rationale": "HomeHaus end-cap displays in 180 stores are worth more than the extra reach",
+      "decidedBy": "Carlos Mendes", "date": "2026-09-08",
+      "tags": ["retail", "homehaus", "distribution"], "affects": [],
+      "status": "proposed"
+    },
+    {
+      "id": "B-D13", "source": "B-S07", "wording": "native",
+      "evidence": ["Launch date moves to Thursday 29 October, replacing 15 October"],
+      "title": "Launch date moves to Thursday 29 October",
+      "rationale": "The second production batch is two weeks late and we won't launch without stock in HomeHaus stores",
+      "decidedBy": "Maya Chen", "date": "2026-10-06",
+      "tags": ["launch-date", "timing"], "affects": [],
+      "status": "active", "supersedes": "B-D01"
+    },
+    {
+      "id": "B-D14", "source": "B-J10", "wording": "phrase",
+      "evidence": ["we decided to send the launch emails from Brevo instead of HubSpot"],
+      "title": "Send the launch emails from Brevo instead of HubSpot",
+      "rationale": "It's a tenth of the price and the templates port over",
+      "decidedBy": "Jonas Berg", "date": "2026-09-22",
+      "tags": ["email", "brevo"], "affects": ["BREW-25"],
+      "status": "proposed", "supersedes": "B-D08"
+    }
+  ],
+
+  "traps": [
+    { "id": "B-T01", "source": "B-S01", "kind": "quoted-old", "evidence": "last year's team decided to launch the blender on Black Friday", "why": "Context about a different team's old decision." },
+    { "id": "B-T02", "source": "B-S01", "kind": "rejected", "evidence": "Carlos floated a TV spot again", "why": "Idea raised and dropped." },
+    { "id": "B-T03", "source": "B-S01", "kind": "question", "evidence": "Have we agreed to a launch event or is it digital only", "why": "Open question." },
+    { "id": "B-T04", "source": "B-J01", "kind": "question", "evidence": "Should we drop Facebook entirely", "why": "Question (answered later in B-J02)." },
+    { "id": "B-T05", "source": "B-S02", "kind": "undecided-item", "evidence": "Use a celebrity voice-over for the launch film", "why": "Decision item left UNDECIDED." },
+    { "id": "B-T06", "source": "B-S02", "kind": "small-talk", "evidence": "we agreed to disagree on whether teal is a colour or a lifestyle", "why": "Joke." },
+    { "id": "B-T07", "source": "B-S03", "kind": "suggestion", "evidence": "Suggestion (not agreed to yet): ask Studio Nord for a second, vertical cut", "why": "Explicitly not agreed." },
+    { "id": "B-T08", "source": "B-J05", "kind": "suggestion", "evidence": "Proposal: let's agree to a list of creators that Ruth pre-approves", "why": "Proposal asking for thoughts." },
+    { "id": "B-T09", "source": "B-J06", "kind": "question", "evidence": "do we agree to lift it at 6am", "why": "Question." },
+    { "id": "B-T10", "source": "B-S04", "kind": "not-decided", "evidence": "We haven't decided whether to boost YouTube pre-roll", "why": "Explicitly undecided." },
+    { "id": "B-T11", "source": "B-J09", "kind": "quoted-old", "evidence": "we agreed to cap paid social at 40% of the media budget back in the annual plan", "why": "Reminder of an earlier decision made elsewhere." },
+    { "id": "B-T12", "source": "B-S05", "kind": "not-decided", "evidence": "Decision pending: whether journalists get a review unit", "why": "Pending." },
+    { "id": "B-T13", "source": "B-S05", "kind": "action-item", "evidence": "Ruth – decide on the press list cut-off by 22 Sep", "why": "Task to decide later." },
+    { "id": "B-T14", "source": "B-J11", "kind": "not-decided", "evidence": "we haven't decided yet whether there's a physical launch event", "why": "Explicitly undecided." },
+    { "id": "B-T15", "source": "B-S06", "kind": "counterfactual", "evidence": "If we had agreed to the TV spot back in August", "why": "Hypothetical." },
+    { "id": "B-T16", "source": "B-S07", "kind": "quoted-old", "evidence": "The retailer email last month said \"we agreed to 15 October\"", "why": "Quotes the old, replaced date." },
+    { "id": "B-T17", "source": "B-J13", "kind": "counterfactual", "evidence": "if we had decided to keep Facebook", "why": "Hypothetical." },
+    { "id": "B-T18", "source": "B-S08", "kind": "not-decided", "evidence": "We haven't agreed on the attribution model yet", "why": "Explicitly undecided." },
+    { "id": "B-T19", "source": "B-S08", "kind": "undecided-item", "evidence": "Run a referral programme in November", "why": "Decision item left UNDECIDED." }
+  ],
+
+  "ingestion": [
+    { "event": "B-S01@1", "expected": [
+      { "op": "create", "decision": "B-D01" }, { "op": "create", "decision": "B-D02" },
+      { "op": "ignore", "trap": "B-T01" }, { "op": "ignore", "trap": "B-T02" }, { "op": "ignore", "trap": "B-T03" } ] },
+    { "event": "B-J01@1", "expected": [ { "op": "ignore", "trap": "B-T04" } ] },
+    { "event": "B-J02@1", "expected": [ { "op": "create", "decision": "B-D03" } ] },
+    { "event": "B-S02@1", "expected": [
+      { "op": "create", "decision": "B-D04" }, { "op": "create", "decision": "B-D11" },
+      { "op": "ignore", "trap": "B-T05" }, { "op": "ignore", "trap": "B-T06" } ] },
+    { "event": "B-J03@1", "expected": [ { "op": "create", "decision": "B-D05" } ] },
+    { "event": "B-S03@1", "expected": [ { "op": "create", "decision": "B-D06" }, { "op": "ignore", "trap": "B-T07" } ] },
+    { "event": "B-J04@1", "expected": [ { "op": "create", "decision": "B-D08" } ] },
+    { "event": "B-J05@1", "expected": [ { "op": "ignore", "trap": "B-T08" } ] },
+    { "event": "B-S02@2", "expected": [ { "op": "update", "decision": "B-D04", "change": "rationale added" } ] },
+    { "event": "B-J06@1", "expected": [ { "op": "ignore", "trap": "B-T09" } ] },
+    { "event": "B-J07@1", "expected": [ { "op": "create", "decision": "B-D09" } ] },
+    { "event": "B-S04@1", "expected": [
+      { "op": "create", "decision": "B-D07" }, { "op": "create", "decision": "B-D12" }, { "op": "ignore", "trap": "B-T10" } ] },
+    { "event": "B-J08@1", "expected": [ { "op": "create", "decision": "B-D10" } ] },
+    { "event": "B-J09@1", "expected": [ { "op": "ignore", "trap": "B-T11" } ] },
+    { "event": "B-S05@1", "expected": [ { "op": "ignore", "trap": "B-T12" }, { "op": "ignore", "trap": "B-T13" } ] },
+    { "event": "B-J08@2", "expected": [ { "op": "update", "decision": "B-D10", "change": "rationale and BREW-44 added" } ] },
+    { "event": "B-J10@1", "expected": [ { "op": "supersede", "decision": "B-D14", "replaces": "B-D08" } ] },
+    { "event": "B-J11@1", "expected": [ { "op": "ignore", "trap": "B-T14" } ] },
+    { "event": "B-S06@1", "expected": [ { "op": "ignore", "trap": "B-T15" } ] },
+    { "event": "B-S07@1", "expected": [ { "op": "supersede", "decision": "B-D13", "replaces": "B-D01" }, { "op": "ignore", "trap": "B-T16" } ] },
+    { "event": "B-J12@1", "expected": [] },
+    { "event": "B-J13@1", "expected": [ { "op": "ignore", "trap": "B-T17" } ] },
+    { "event": "B-S08@1", "expected": [ { "op": "ignore", "trap": "B-T18" }, { "op": "ignore", "trap": "B-T19" } ] },
+    { "event": "B-J14@1", "expected": [] },
+    { "event": "B-J15@1", "expected": [] }
+  ],
+
+  "queries": [
+    { "id": "B-Q01", "type": "direct", "text": "When is the launch date?", "relevant": ["B-D13"], "staleRisk": ["B-D01"], "noAnswer": false, "contradicts": null },
+    { "id": "B-Q02", "type": "direct", "text": "What price are we launching the kettle at?", "relevant": ["B-D02"], "noAnswer": false, "contradicts": null },
+    { "id": "B-Q03", "type": "direct", "text": "Which retail partner do we launch with?", "relevant": ["B-D12"], "noAnswer": false, "contradicts": null },
+    { "id": "B-Q04", "type": "direct", "text": "What's the campaign tagline?", "relevant": ["B-D04"], "noAnswer": false, "contradicts": null },
+    { "id": "B-Q05", "type": "paraphrase", "text": "Which apps are we buying ads on?", "relevant": ["B-D03"], "noAnswer": false, "contradicts": null },
+    { "id": "B-Q06", "type": "paraphrase", "text": "Who's producing the commercial?", "relevant": ["B-D06"], "noAnswer": false, "contradicts": null },
+    { "id": "B-Q07", "type": "paraphrase", "text": "Which countries get the product first?", "relevant": ["B-D07"], "noAnswer": false, "contradicts": null },
+    { "id": "B-Q08", "type": "paraphrase", "text": "How much can someone we sponsor earn for one upload?", "relevant": ["B-D05"], "noAnswer": false, "contradicts": null },
+    { "id": "B-Q09", "type": "history", "text": "Why did the launch date move?", "includeAll": true, "relevant": ["B-D13", "B-D01"], "noAnswer": false, "contradicts": null },
+    { "id": "B-Q10", "type": "history", "text": "Why aren't we using HubSpot for the emails anymore?", "includeAll": true, "relevant": ["B-D14", "B-D08"], "noAnswer": false, "contradicts": null },
+    { "id": "B-Q11", "type": "history", "text": "What changed about the landing page plan?", "includeAll": true, "relevant": ["B-D10"], "noAnswer": false, "contradicts": null },
+    { "id": "B-Q12", "type": "no-answer", "text": "Are we doing a physical launch event?", "relevant": [], "noAnswer": true, "contradicts": null },
+    { "id": "B-Q13", "type": "no-answer", "text": "Did we choose an attribution model?", "relevant": [], "noAnswer": true, "contradicts": null },
+    { "id": "B-Q14", "type": "no-answer", "text": "What's our Black Friday discount?", "relevant": [], "noAnswer": true, "contradicts": null },
+    { "id": "B-Q15", "type": "contradiction", "text": "Let's run an ad comparing our kettle to the competitor's by name", "relevant": ["B-D11"], "noAnswer": false, "contradicts": "B-D11" },
+    { "id": "B-Q16", "type": "contradiction", "text": "I'll tell the press the launch is on 15 October", "relevant": ["B-D13"], "staleRisk": ["B-D01"], "noAnswer": false, "contradicts": "B-D13" },
+    { "id": "B-Q17", "type": "contradiction", "text": "Book a Facebook campaign for launch week", "relevant": ["B-D03"], "noAnswer": false, "contradicts": "B-D03" },
+    { "id": "B-Q18", "type": "similar-not-contradiction", "text": "Can we add a third creator post if each one stays under €2,000?", "relevant": ["B-D05"], "noAnswer": false, "contradicts": null },
+    { "id": "B-Q19", "type": "similar-not-contradiction", "text": "The Brevo welcome email should link to the waitlist landing page", "relevant": ["B-D14", "B-D10"], "noAnswer": false, "contradicts": null },
+    { "id": "B-Q20", "type": "similar-not-contradiction", "text": "Austria gets the same €129 price as Germany", "relevant": ["B-D02", "B-D07"], "noAnswer": false, "contradicts": null }
+  ]
+}

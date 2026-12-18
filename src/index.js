@@ -15,3 +15,7 @@ export { updateDecision } from './actions/updateDecision.js';
 // Auto-capture (Phase 2): product triggers, the queue consumer, and review.
 export { onConfluencePageEvent, onJiraCommentEvent, captureConsumer } from './capture/handlers.js';
 export { listProposed } from './actions/listProposed.js';
+
+// Conflict warnings (Phase 3)
+export { checkConflict } from './actions/checkConflict.js';
+export { handler as conflictPanelResolver } from './panel/resolver.js';

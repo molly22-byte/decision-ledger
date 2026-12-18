@@ -16,6 +16,7 @@
 import { searchDecisions as searchStore, listRecentDecisions } from '../store/decisionStore.js';
 import { validateSearchInput, readIncludeAll } from './validation.js';
 import { readInvocationContext } from './invocationContext.js';
+import { makeAccessChecker, filterVisible } from '../permissions/sourceAccess.js';
 import { decisionsFound, invalidInput, noMatchingDecisions, storageError } from './results.js';
 
 export async function searchDecisions(payload, context) {
@@ -30,11 +31,27 @@ export async function searchDecisions(payload, context) {
   const scope = hasExplicitScope ? explicitScope : { projectKey: where.projectKey, spaceKey: where.spaceKey };
 
   let found;
+  let hiddenNoAccess = 0;
   try {
+    // Read a few extra, because some may be hidden by the permission check.
+    const want = Math.min(limit * 2, 40);
     found = listAll
-      ? { decisions: await listRecentDecisions(scope, limit, { includeAll }), superseded: [], hiddenCount: 0 }
-      : await searchStore(query, scope, limit, { includeAll });
+      ? { decisions: await listRecentDecisions(scope, want, { includeAll }), superseded: [], hiddenCount: 0 }
+      : await searchStore(query, scope, want, { includeAll });
+
+    // Phase 3: only decisions whose source page/issue the user can view.
+    const canView = makeAccessChecker();
+    const access = await filterVisible(found.decisions, canView);
+    hiddenNoAccess = access.hiddenNoAccess + access.unverified;
+    const superseded = [];
+    for (const note of found.superseded) {
+      if ((await canView(note.decision)) !== 'yes') continue;
+      const replacementVisible = note.replacedBy && (await canView(note.replacedBy)) === 'yes';
+      superseded.push({ ...note, replacedBy: replacementVisible ? note.replacedBy : null });
+    }
+    found = { ...found, decisions: access.visible.slice(0, limit), superseded };
   } catch (err) {
+    if (err?.name === 'NEEDS_AUTHENTICATION_ERR') throw err; // let Forge ask for consent
     console.error(`[searchDecisions] storage query failed: ${err.message}`);
     return storageError();
   }
@@ -43,6 +60,7 @@ export async function searchDecisions(payload, context) {
   console.log(
     `[searchDecisions] query="${query}" includeAll=${includeAll} matches=${found.decisions.length} superseded=${found.superseded.length} hidden=${found.hiddenCount}`,
   );
-  if (found.decisions.length === 0) return noMatchingDecisions(label, found);
-  return decisionsFound(found.decisions, label, found);
+  const result = found.decisions.length === 0 ? noMatchingDecisions(label, found) : decisionsFound(found.decisions, label, found);
+  if (hiddenNoAccess > 0) result.hiddenNoAccessCount = hiddenNoAccess;
+  return result;
 }

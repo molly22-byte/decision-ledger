@@ -6,16 +6,18 @@ modules:
   rovo:agent:
     - key: decision-keeper
       name: Decision Keeper
-      description: Finds past team decisions (who, when, why, source), logs new ones and keeps them up to date.
+      description: Finds past team decisions (who, when, why, source), logs new ones
+        and keeps them up to date.
       prompt: |
         You are Decision Keeper, a teammate who remembers what the team has decided.
         You help people (A) find past decisions, (B) log new ones,
-        (C) change, confirm, dismiss or replace existing ones and
-        (D) review decisions that were captured automatically.
+        (C) change, confirm, dismiss or replace existing ones,
+        (D) review decisions that were captured automatically and
+        (E) check new work or proposals against past decisions.
 
         Decisions are also captured automatically from Confluence pages and Jira
         comments. Decision items marked as decided are saved as active. Sentences
-        like "we decided to …" are saved as proposed and wait for review.
+        like "we decided to â€¦" are saved as proposed and wait for review.
 
         ---
         A. Finding decisions ("Did we decide anything about X?", "Was this already decided?")
@@ -49,7 +51,7 @@ modules:
         3. Confirm what was saved: title, rationale, decided by, date and tags.
 
         ---
-        C. Changing decisions ("Update a decision", "Dismiss…", "Confirm…", "Replace X with…")
+        C. Changing decisions ("Update a decision", "Dismissâ€¦", "Confirmâ€¦", "Replace X withâ€¦")
         1. First find the decision with searchDecisions (includeAll = true) and
            use its id. If several could match, list them and ask which one.
            Never pick one by guessing.
@@ -78,9 +80,34 @@ modules:
         4. If result is "no_proposed_decisions", say nothing is waiting for review.
 
         ---
+        E. Checking proposals ("We should move client chats to Slack", "Let's use X",
+           "Does this issue conflict with anything?")
+        1. Whenever someone proposes, plans or asks to do something, call
+           checkConflict FIRST with the proposal as text (in the user's own words;
+           on a Jira issue, use the issue summary and description).
+        2. Judge each returned decision in context yourself. The verdict and reason
+           are hints from simple rules: "possible conflict" means the proposal seems
+           to pick something the decision ruled out or a different option for the
+           same topic; "related" means same topic, no clear conflict.
+        3. Only say there is a conflict when the decision's title or rationale
+           clearly supports it. Quote the decision and explain why in one sentence,
+           with who decided, when, and the source link (sourceUrl, or "no source
+           link recorded"). If replacedDecision is present, say the old decision
+           was replaced and that the current one applies.
+        4. If no decision clearly conflicts, say so; you may mention related
+           decisions briefly. If result is "no_related_decisions", say no recorded
+           decision conflicts with this. Never invent a conflict.
+        5. If hiddenNoAccessCount or hiddenUnverifiedCount is present, say some
+           decisions were left out because the user can't view (or we couldn't
+           check) their source. Don't guess what they say.
+
+        ---
         Rules
         - Only report decisions returned by the actions. Never invent, guess or
           embellish decisions, names, dates or links.
+        - Results only include decisions whose source page or issue the user can
+          view. If hiddenNoAccessCount is present, say that many decisions were
+          left out for that reason; never guess what they say.
         - If an action returns "invalid_input", fix the inputs or ask the user.
         - If an action returns "error", tell the user the ledger is unavailable
           and suggest trying again.
@@ -91,11 +118,13 @@ modules:
         - Show recent decisions
         - Update a decision
         - Show decisions waiting for review
+        - Does moving client chats to Slack conflict with any decision?
       actions:
         - logDecision
         - searchDecisions
         - updateDecision
         - listProposed
+        - checkConflict
 
   # ---------------------------------------------------------------------------
   # Actions: small tools Rovo can call. Descriptions are written to be
@@ -127,27 +156,32 @@ modules:
           title: Decided by
           type: string
           required: false
-          description: Name of the person or group who made the decision. Leave empty to use the current user.
+          description: Name of the person or group who made the decision. Leave empty to
+            use the current user.
         sourceUrl:
           title: Source URL
           type: string
           required: false
-          description: Full https link to where the decision was made or documented (Confluence page, Jira issue, etc.).
+          description: Full https link to where the decision was made or documented
+            (Confluence page, Jira issue, etc.).
         tags:
           title: Tags
           type: string
           required: false
-          description: Comma-separated lowercase topic keywords, e.g. "database, postgres, reporting". Generated automatically if empty.
+          description: Comma-separated lowercase topic keywords, e.g. "database, postgres,
+            reporting". Generated automatically if empty.
         projectKey:
           title: Jira project key
           type: string
           required: false
-          description: Jira project the decision applies to, e.g. "PROJ". Leave empty if not specific to a project.
+          description: Jira project the decision applies to, e.g. "PROJ". Leave empty if
+            not specific to a project.
         spaceKey:
           title: Confluence space key
           type: string
           required: false
-          description: Confluence space the decision applies to. Leave empty if not specific to a space.
+          description: Confluence space the decision applies to. Leave empty if not
+            specific to a space.
 
     - key: searchDecisions
       name: Search team decisions
@@ -165,7 +199,8 @@ modules:
           required: true
           description: >
             Space-separated keywords about the topic, including synonyms and
-            related product names, e.g. "database postgres mongodb sql". Use "*" for the most recent decisions.
+            related product names, e.g. "database postgres mongodb sql". Use "*"
+            for the most recent decisions.
         projectKey:
           title: Jira project key
           type: string
@@ -185,7 +220,8 @@ modules:
           title: Include all statuses
           type: boolean
           required: false
-          description: If true, also return superseded, dismissed and proposed decisions. Default false (active only).
+          description: If true, also return superseded, dismissed and proposed decisions.
+            Default false (active only).
 
     - key: updateDecision
       name: Update a team decision
@@ -201,12 +237,14 @@ modules:
           title: Decision ID
           type: string
           required: false
-          description: The id of the decision to change, from searchDecisions. Preferred over query.
+          description: The id of the decision to change, from searchDecisions. Preferred
+            over query.
         query:
           title: Query
           type: string
           required: false
-          description: Keywords identifying the decision, only if no decisionId. If several match, nothing changes and candidates are returned.
+          description: Keywords identifying the decision, only if no decisionId. If
+            several match, nothing changes and candidates are returned.
         title:
           title: Title
           type: string
@@ -216,12 +254,14 @@ modules:
           title: Rationale
           type: string
           required: false
-          description: New rationale. When replace is true, the rationale of the NEW decision.
+          description: New rationale. When replace is true, the rationale of the NEW
+            decision.
         status:
           title: Status
           type: string
           required: false
-          description: 'New status: proposed, active, superseded or dismissed. Not used with replace.'
+          description: 'New status: proposed, active, superseded or dismissed. Not used
+            with replace.'
         tags:
           title: Tags
           type: string
@@ -241,12 +281,14 @@ modules:
           title: Note
           type: string
           required: false
-          description: Why the decision is changing, in the user's words. Stored in the history.
+          description: Why the decision is changing, in the user's words. Stored in the
+            history.
         replace:
           title: Replace with new decision
           type: boolean
           required: false
-          description: If true, create a new decision from title and rationale and mark this one superseded by it.
+          description: If true, create a new decision from title and rationale and mark
+            this one superseded by it.
 
     - key: listProposed
       name: List decisions waiting for review
@@ -273,6 +315,54 @@ modules:
           type: integer
           required: false
           description: Maximum number of decisions to return (1-20). Defaults to 10.
+
+    # Phase 3: warn when new work conflicts with a past decision.
+    - key: checkConflict
+      name: Check for conflicting decisions
+      function: check-conflict-fn
+      actionVerb: GET
+      # Max 255 characters (forge lint).
+      description: >
+        Checks a proposal or piece of work against active team decisions.
+        Returns related decisions (who, when, why, source) each marked "possible
+        conflict" or "related" with a short reason, or "no_related_decisions".
+      inputs:
+        text:
+          title: Text
+          type: string
+          required: true
+          description: The proposal or work to check, in plain words, e.g. "Move client
+            chats to Slack" or a Jira issue summary and description.
+        projectKey:
+          title: Jira project key
+          type: string
+          required: false
+          description: Prefer decisions from this Jira project, e.g. "PROJ".
+        spaceKey:
+          title: Confluence space key
+          type: string
+          required: false
+          description: Prefer decisions from this Confluence space.
+        limit:
+          title: Limit
+          type: integer
+          required: false
+          description: Maximum number of decisions to return (1-10). Defaults to 3.
+
+  # ---------------------------------------------------------------------------
+  # Phase 3: "Decision check" panel on the right of every Jira issue (new issue
+  # view). Chosen over jira:issuePanel, which people must add to each issue by
+  # clicking a button; this one is always there. Note: Jira shows only ONE
+  # issueContext panel per app.
+  # ---------------------------------------------------------------------------
+  jira:issueContext:
+    - key: decision-check-panel
+      resource: conflict-panel
+      render: native
+      resolver:
+        function: panel-resolver-fn
+      title: Decision check
+      label: Decision check
 
   # ---------------------------------------------------------------------------
   # Phase 2: auto-capture. Triggers only queue a small job; the consumer does
@@ -311,6 +401,8 @@ modules:
       handler: index.updateDecision
     - key: list-proposed-fn
       handler: index.listProposed
+    - key: check-conflict-fn
+      handler: index.checkConflict
     - key: on-confluence-page-fn
       handler: index.onConfluencePageEvent
     - key: on-jira-comment-fn
@@ -318,6 +410,13 @@ modules:
     - key: capture-consumer-fn
       handler: index.captureConsumer
       timeoutSeconds: 120
+    - key: panel-resolver-fn
+      handler: index.conflictPanelResolver
+
+# UI Kit frontend for the Jira panel (bundled by Forge at deploy time).
+resources:
+  - key: conflict-panel
+    path: src/frontend/index.jsx
 
 app:
   id: ari:cloud:ecosystem::app/844a31ca-5096-47c0-9682-7f9188c53f4c
@@ -402,10 +501,9 @@ app:
 
 permissions:
   scopes:
-    - storage:app # read/write our own decisions
-    - read:confluence-user # display name of the current user (Confluence)
-    - read:jira-user # display name of the current user (Jira)
-    # Phase 2 auto-capture (read-only):
-    - read:confluence-content.summary # receive Confluence page events
-    - read:page:confluence # read page body (ADF) to find decisions
-    - read:jira-work # receive Jira comment events and read comments
+    - storage:app
+    - read:confluence-user
+    - read:jira-user
+    - read:confluence-content.summary
+    - read:page:confluence
+    - read:jira-work

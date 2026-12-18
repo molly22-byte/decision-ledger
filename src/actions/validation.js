@@ -278,3 +278,39 @@ export function validateListProposedInput(payload = {}) {
   if (errors.length > 0) return { ok: false, errors };
   return { ok: true, value: { limit, scope } };
 }
+
+// ---------------------------------------------------------------------------
+// checkConflict (Phase 3)
+// ---------------------------------------------------------------------------
+
+export const CONFLICT_DEFAULT_LIMIT = 3;
+export const CONFLICT_MAX_LIMIT = 10;
+// Issue descriptions can be long; we only need enough text to find the topic.
+export const CONFLICT_TEXT_MAX = 5000;
+
+/**
+ * Validates the checkConflict action inputs: text (required), optional
+ * projectKey / spaceKey and limit (1-10, default 3).
+ */
+export function validateConflictInput(payload = {}) {
+  const errors = [];
+  payload = payload || {};
+
+  const text = clean(payload.text);
+  if (!text) errors.push('text is required (the proposal or work to check, e.g. "Move client chats to Slack")');
+  else if (text.length > CONFLICT_TEXT_MAX) errors.push(`text must be at most ${CONFLICT_TEXT_MAX} characters`);
+  else if (extractKeywords(text).length === 0) errors.push('text needs at least one meaningful word to search for');
+
+  let limit = CONFLICT_DEFAULT_LIMIT;
+  const rawLimit = clean(payload.limit);
+  if (rawLimit !== undefined) {
+    const n = Number(rawLimit);
+    if (!Number.isInteger(n) || n < 1 || n > CONFLICT_MAX_LIMIT)
+      errors.push(`limit must be a whole number between 1 and ${CONFLICT_MAX_LIMIT}`);
+    else limit = n;
+  }
+  const scope = validateScope(payload, errors);
+
+  if (errors.length > 0) return { ok: false, errors };
+  return { ok: true, value: { text, limit, scope } };
+}

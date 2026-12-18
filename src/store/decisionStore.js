@@ -16,7 +16,8 @@
 
 import { kvs, Sort } from '@forge/kvs';
 import { ENTITY_NAME, toEntity, fromEntity } from './entityMapping.js';
-import { rankDecisions, sortRecent, filterByStatus } from './ranking.js';
+import { rankDecisions, sortRecent, filterByStatus, conflictCandidates } from './ranking.js';
+import { extractKeywords, stem } from '../model/keywords.js';
 
 const PAGE_SIZE = 100; // the maximum a single custom-entity query may return
 export const MAX_SCAN = 500; // upper bound on decisions read per search
@@ -155,4 +156,37 @@ export async function searchDecisions(query, scope = {}, limit = 5, { includeAll
   // decisions we actually return.
   const ranked = rankDecisions(all, { query, scope, limit: all.length });
   return filterByStatus(ranked, all, { includeAll, limit });
+}
+
+/**
+ * Decisions a conflict check should judge for a piece of text (Phase 3):
+ * the best keyword matches, active ones only, with superseded matches swapped
+ * for the decision that replaced them. See conflictCandidates() in ranking.js.
+ *
+ * @param {string} text   issue summary + description, or a proposal from chat
+ * @param {{projectKey?: string, spaceKey?: string}} [scope]  boosts ranking only
+ * @param {number} [max=10]
+ * @returns {Promise<{decision: object, replaced: object|null}[]>}
+ */
+export async function findConflictCandidates(text, scope = {}, max = 10) {
+  const all = await readRecent({}, MAX_SCAN);
+  const ranked = rankDecisions(all, { query: text, scope, limit: all.length });
+  const queryTerms = [...new Set(extractKeywords(text).map(stem))];
+  return conflictCandidates(ranked, all, max, queryTerms);
+}
+
+/**
+ * Hidden decisions per Jira issue ("Not relevant" in the issue panel).
+ * One plain KVS record per issue: { [decisionId]: { by, at } }.
+ */
+const notRelevantKey = (issueId) => `not-relevant:${issueId}`;
+
+/** @returns {Promise<object>} decisionId -> { by, at } (empty object if none) */
+export async function getNotRelevant(issueId) {
+  return (await kvs.get(notRelevantKey(issueId))) || {};
+}
+
+/** Saves the whole "not relevant" map for one issue. */
+export async function saveNotRelevant(issueId, map) {
+  await kvs.set(notRelevantKey(issueId), map);
 }

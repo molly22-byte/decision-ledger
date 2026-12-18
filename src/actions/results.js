@@ -177,3 +177,46 @@ export function storageError() {
     message: 'The decision ledger could not be reached right now. Please try again in a moment.',
   };
 }
+
+// --- checkConflict results (Phase 3) -------------------------------------------------
+
+/** One judged decision, as Rovo and the Jira panel see it. */
+export function toConflictItem({ decision, replaced, verdict, reason }) {
+  const item = {
+    id: decision.id,
+    title: decision.title,
+    rationale: decision.rationale,
+    decidedBy: decision.decidedBy,
+    decidedAt: decision.decidedAt,
+    sourceUrl: decision.source?.url || null,
+    verdict,
+    reason,
+  };
+  if (replaced) item.replacedDecision = { id: replaced.id, title: replaced.title, decidedAt: replaced.decidedAt };
+  return item;
+}
+
+/**
+ * @param {object[]} judged  sorted, possible conflicts first (from runConflictCheck)
+ * @param {object} [extra]   { hiddenNoAccess, unverified } counts
+ */
+export function conflictCheckResult(judged, { hiddenNoAccess = 0, unverified = 0 } = {}) {
+  const conflicts = judged.filter((j) => j.verdict === 'possible conflict').length;
+  const base =
+    judged.length === 0
+      ? { result: 'no_related_decisions', message: 'No related active decisions were found. Nothing recorded conflicts with this.' }
+      : conflicts > 0
+        ? {
+            result: 'possible_conflicts',
+            message: `${conflicts} decision(s) may conflict and ${judged.length - conflicts} are related. Check each one in context before saying there is a conflict.`,
+          }
+        : {
+            result: 'related_decisions',
+            message: `${judged.length} related decision(s) found; none clearly conflicts.`,
+          };
+  const result = { ...base, conflictCount: conflicts, decisions: judged.map(toConflictItem) };
+  // Never silently drop decisions: say how many were left out and why.
+  if (hiddenNoAccess > 0) result.hiddenNoAccessCount = hiddenNoAccess;
+  if (unverified > 0) result.hiddenUnverifiedCount = unverified;
+  return result;
+}

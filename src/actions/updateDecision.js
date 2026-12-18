@@ -20,6 +20,7 @@ import { createDecision } from '../model/decision.js';
 import { applyUpdate, supersede } from '../model/decisionChanges.js';
 import { getDecision, saveDecision, saveDecisionsTogether, searchDecisions } from '../store/decisionStore.js';
 import { validateUpdateInput } from './validation.js';
+import { makeAccessChecker, filterVisible } from '../permissions/sourceAccess.js';
 import { readInvocationContext } from './invocationContext.js';
 import { getCurrentUserDisplayName } from './currentUser.js';
 import {
@@ -41,12 +42,18 @@ const CANDIDATE_LIMIT = 5;
  *          or a ready-made response for Rovo (not found / multiple matches).
  */
 async function findTarget({ decisionId, query }) {
+  // Phase 3: a decision whose source the user can't view is treated as not
+  // found, so its existence isn't revealed (see src/permissions/sourceAccess.js).
+  const canView = makeAccessChecker();
   if (decisionId) {
     const decision = await getDecision(decisionId);
-    return decision ? { decision } : { response: decisionNotFound(`id "${decisionId}"`) };
+    return decision && (await canView(decision)) === 'yes'
+      ? { decision }
+      : { response: decisionNotFound(`id "${decisionId}"`) };
   }
   // Any status can be updated (e.g. confirming a proposed one), so includeAll.
-  const { decisions } = await searchDecisions(query, {}, CANDIDATE_LIMIT, { includeAll: true });
+  const found = await searchDecisions(query, {}, CANDIDATE_LIMIT, { includeAll: true });
+  const { visible: decisions } = await filterVisible(found.decisions, canView);
   if (decisions.length === 0) return { response: decisionNotFound(`"${query}"`) };
   if (decisions.length > 1) return { response: multipleMatches(decisions, query) };
   return { decision: decisions[0] };
@@ -108,6 +115,7 @@ export async function updateDecision(payload, context) {
     console.log(`[updateDecision] updated ${updated.id}: ${changed.join('; ')}`);
     return decisionUpdated(updated, changed, note);
   } catch (err) {
+    if (err?.name === 'NEEDS_AUTHENTICATION_ERR') throw err; // let Forge ask for consent
     console.error(`[updateDecision] failed: ${err.message}`);
     return storageError();
   }
