@@ -87,7 +87,9 @@ Forge apps can only **read** Atlassian's Teamwork Graph today (Preview), not wri
 
 What the numbers mean:
 - **A and B are optimistic,** because the rules were written using their wording. **C is the honest number.**
-- **Both false alarms on C come from one weak rule:** "matches a replaced decision" fires on a single shared word ("SMS"). The fix is known (require two words) and will be re-tested on fresh data.
+- **Both false alarms on C come from one weak rule:** "matches a replaced decision" fires on a single shared word ("SMS").
+  - **Update, 22 Dec 2026:** fixed. The rule now needs 2 shared topic words, at least one of which only the old decision used. After the fix, C scores 3/3 precision, 0/6 false alarms and 5/10 related on topic, and A+B are unchanged.
+  - **Caveat:** the fix was designed by looking at C's two false alarms, so **C is no longer a held-out test.** Its new numbers are optimistic, and the fix still needs to be confirmed on a fresh project.
 - **End to end, on what auto-capture saved, only 3 of 9 conflicts are caught.** This is a Phase 2 limit, not a Phase 3 one: capture misses some decisions, leaves others "proposed", and never links a replaced decision. So the warning is only as good as the ledger behind it.
 
 Full details: `eval/results/report.md`.

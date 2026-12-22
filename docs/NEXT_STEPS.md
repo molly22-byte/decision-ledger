@@ -35,7 +35,8 @@ Background: read [phase-3-report.md](phase-3-report.md) first (10 minutes). It e
 
 ## 2. Should do if time allows
 7. **Run the live Rovo checklist:** `eval/live-rovo-checklist.md`, 15 messages. Fill in the Y/N columns. It checks how Rovo itself answers, which the automated eval can't.
-8. **Fix the known false-alarm rule.** In `src/model/conflict.js`, rule 4 ("matches a replaced decision") fires on a single shared word. Make it require 2 topic words.
+8. ~~**Fix the known false-alarm rule.**~~ **Done 22 Dec 2026.** Project C false alarms went from 2/6 to 0/6, and recall is still 9/9. **C is no longer held out:** confirm the fix on a fresh project (D) before quoting its numbers.
+   Original task: **Fix the known false-alarm rule.** In `src/model/conflict.js`, rule 4 ("matches a replaced decision") fires on a single shared word. Make it require 2 topic words.
    - Add a unit test.
    - Run `npm test` and `npm run eval`.
    - Report the project C numbers honestly: C was the held-out test, and after this fix it is no longer untouched.

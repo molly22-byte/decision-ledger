@@ -232,11 +232,26 @@ export function judgeConflict(text, { decision, replaced = null }) {
   }
 
   // Rule 4: the text matches an old decision that this one replaced.
+  // One shared word is too weak: the replaced "Send SMS reminders 48 hours
+  // before…" must not flag every text that mentions "SMS". So the text must
+  // share at least 2 topic words with the old decision, and at least one of
+  // them must be something ONLY the old decision said (otherwise the text
+  // matches the current decision just as well):
+  //   "book the release for Tuesday" vs "Release train every second Tuesday"
+  //     -> release + tuesday (old only) = conflict
+  //   "The sign-in code SMS…" vs "Send SMS reminders…" -> only sms = related
+  // Exception: if the old decision had just one word of its own, that word is
+  // the replaced choice itself ("Use LaunchDarkly for feature flags" ->
+  // "launchdarkly"), and using it is enough.
+  // Generic words ("use", "move") never count.
   if (replaced) {
     const now = keywordSet(dText);
-    const oldOnly = [...keywordSet(replaced.title)].filter((w) => !now.has(w)); // what only the old decision said
-    const hits = oldOnly.filter((w) => positive.has(w));
-    if (hits.length > 0) {
+    const oldWords = [...keywordSet(replaced.title)].filter((w) => !isGenericTerm(w));
+    const oldOnly = oldWords.filter((w) => !now.has(w)); // what only the old decision said
+    const hits = oldWords.filter((w) => positive.has(w));
+    const oldOnlyHits = hits.filter((w) => oldOnly.includes(w));
+    const enough = hits.length >= 2 || (oldOnly.length === 1 && oldOnlyHits.length === 1);
+    if (oldOnlyHits.length > 0 && enough) {
       return conflict(`This matches "${replaced.title}", which was replaced by "${decision.title}".`, hits);
     }
   }

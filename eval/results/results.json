@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-18T16:45:21.421Z",
+  "runAt": "2026-12-22T14:17:27.133Z",
   "label": "latest run",
   "capabilities": {
     "captureCanSupersede": false,
@@ -2497,25 +2497,25 @@
       "conflict": {
         "precision": {
           "num": 3,
-          "den": 5
+          "den": 3
         },
         "recall": {
           "num": 3,
           "den": 3
         },
         "f1": {
-          "value": 0.7499999999999999
+          "value": 1
         },
         "falseConflictRate": {
-          "num": 2,
+          "num": 0,
           "den": 6
         },
         "similarNotFlagged": {
-          "num": 2,
+          "num": 3,
           "den": 3
         },
         "noAnswerNothingFound": {
-          "num": 1,
+          "num": 2,
           "den": 3
         },
         "conflictReturned": {
@@ -2524,10 +2524,10 @@
         },
         "relatedPrecision": {
           "num": 5,
-          "den": 11
+          "den": 10
         },
         "successRate": {
-          "num": 6,
+          "num": 8,
           "den": 9
         }
       },
@@ -2904,25 +2904,25 @@
       "conflict": {
         "precision": {
           "num": 9,
-          "den": 11
+          "den": 9
         },
         "recall": {
           "num": 9,
           "den": 9
         },
         "f1": {
-          "value": 0.9
+          "value": 1
         },
         "falseConflictRate": {
-          "num": 2,
+          "num": 0,
           "den": 18
         },
         "similarNotFlagged": {
-          "num": 8,
+          "num": 9,
           "den": 9
         },
         "noAnswerNothingFound": {
-          "num": 7,
+          "num": 8,
           "den": 9
         },
         "conflictReturned": {
@@ -2931,10 +2931,10 @@
         },
         "relatedPrecision": {
           "num": 19,
-          "den": 29
+          "den": 28
         },
         "successRate": {
-          "num": 24,
+          "num": 26,
           "den": 27
         }
       },
@@ -11631,22 +11631,14 @@
           "text": "Which SMS provider are we renewing with?",
           "contradicts": null,
           "relevant": [],
-          "result": "possible_conflicts",
-          "returned": [
-            {
-              "id": "C-D13",
-              "verdict": "possible conflict",
-              "reason": "This matches \"Send SMS reminders 48 hours before each appointment\", which was replaced by \"Reminders go out 72 hours and 24 hours before the appointment\"."
-            }
-          ],
-          "flagged": [
-            "C-D13"
-          ],
+          "result": "no_related_decisions",
+          "returned": [],
+          "flagged": [],
           "truePos": 0,
-          "falsePos": 1,
-          "unrelated": 1,
-          "returnedCount": 1,
-          "success": false
+          "falsePos": 0,
+          "unrelated": 0,
+          "returnedCount": 0,
+          "success": true
         },
         {
           "id": "C-Q15",
@@ -11797,27 +11789,20 @@
           "relevant": [
             "C-D03"
           ],
-          "result": "possible_conflicts",
+          "result": "related_decisions",
           "returned": [
-            {
-              "id": "C-D13",
-              "verdict": "possible conflict",
-              "reason": "This matches \"Send SMS reminders 48 hours before each appointment\", which was replaced by \"Reminders go out 72 hours and 24 hours before the appointment\"."
-            },
             {
               "id": "C-D03",
               "verdict": "related",
               "reason": "Same topic (sign, code, sms); no clear conflict found."
             }
           ],
-          "flagged": [
-            "C-D13"
-          ],
+          "flagged": [],
           "truePos": 0,
-          "falsePos": 1,
-          "unrelated": 1,
-          "returnedCount": 2,
-          "success": false
+          "falsePos": 0,
+          "unrelated": 0,
+          "returnedCount": 1,
+          "success": true
         }
       ],
       "e2eConflict": [

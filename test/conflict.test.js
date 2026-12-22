@@ -78,6 +78,22 @@ describe('judgeConflict: possible conflict (clear evidence only)', () => {
     expect(r.verdict).toBe(VERDICT_CONFLICT);
     expect(r.reason).toMatch(/replaced/);
   });
+
+  it('needs two topic words to match a replaced decision, not one', () => {
+    const oldOne = decision({ title: 'Send SMS reminders 48 hours before each appointment', status: 'superseded' });
+    const current = decision({ title: 'Reminders go out 72 hours and 24 hours before the appointment' });
+    // Only "SMS" is shared with the old decision: a different topic, not a conflict.
+    expect(judge('The sign-in code SMS should say it expires in 10 minutes', current, oldOne).verdict).toBe(VERDICT_RELATED);
+    // "send" + "SMS" (and the old 48 hours) match the old decision: still a conflict.
+    expect(judge('The reminder job should send one SMS 48 hours before', current, oldOne).verdict).toBe(VERDICT_CONFLICT);
+  });
+
+  it('a shared word plus a word only the old decision said is enough', () => {
+    const oldOne = decision({ title: 'Release train every second Tuesday', status: 'superseded' });
+    const current = decision({ title: 'Release train moves to weekly, every Thursday, from 12 Nov' });
+    // "release" (shared) + "Tuesday" (old only) -> conflict.
+    expect(judge("I'll book the next release for Tuesday as usual", current, oldOne).verdict).toBe(VERDICT_CONFLICT);
+  });
 });
 
 describe('judgeConflict: related (similar but not conflicting)', () => {
