@@ -1,6 +1,6 @@
 # Decision Ledger: 3-minute demo
 
-About 380 spoken words, which takes about 2 minutes 45 seconds at a calm pace. **Bold** = what you do. Quotes = what you say.
+About 280 spoken words: 2 minutes of talking, plus clicks and waits, comes to about 2 minutes 45 seconds. **Bold** = what you do. Quotes = what you say.
 
 ## Before you start (not timed)
 - [ ] Browser has **Secure DNS (Google)** turned on.
