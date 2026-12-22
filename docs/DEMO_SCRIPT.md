@@ -14,6 +14,8 @@ Tick the boxes as you go. The script has 3 parts:
 | B. Practice run (with logs) | Right after A; do it twice | 10 min |
 | C. Live demo (with talking points) | In front of the audience | 5 min |
 
+Browser: turn on **Secure DNS (Google)** first, or the Jira panel stays blank on Reliance/Jio internet (see B1).
+
 Site: **one-atlas-phgc** (the demo site; it has Rovo). The free developer site has no Rovo, so the demo will not work there.
 
 ---
@@ -83,6 +85,7 @@ This is the live test from `docs/NEXT_STEPS.md` item 4. The main thing still unv
 - [ ] **Do:** run the logs command.
 - **Expect in the logs:** `[panel] issue=DEMO-12 results=1 hiddenNoAccess=0 unverified=0`
 - **If not:**
+  - **Panel stays completely blank (no spinner) and there's no `[panel]` log line:** the browser can't reach the Forge CDN (`*.cdn.prod.atlassian-dev.net`). Press F12 → Console: the error is *"Failed to open iframe bridge… Handshake timeout"*. On Reliance/Jio home internet the router's DNS refuses that domain. Fix: in the browser, Settings → Security → **Use secure DNS** → **Google (Public DNS)**, then restart the browser.
   - **No "Decision check" panel:** the panel needs Jira's **new issue view**, and it sits below the other fields on the right. Scroll down.
   - **"No related decisions":** the decision isn't active or wasn't saved. Go back to A4.
   - **A line saying "1 decision(s) not shown because you can't view their source", or `hiddenNoAccess=1` / `unverified=1` in the logs:** the live permission check is failing. **Stop and discuss before changing anything** (NEXT_STEPS item 5). For the demo, use the Rovo fallback from A4. A decision logged in chat has no source page to check.
