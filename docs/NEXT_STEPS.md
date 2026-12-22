@@ -32,7 +32,7 @@ Background: read [phase-3-report.md](phase-3-report.md) first (10 minutes). It e
    - **Rovo guessed the issue:** "Ask Decision Keeper why" sent only the issue key, and the agent can't read Jira issues, so it found no conflict. It now sends the issue text too (commit `4265019`).
    - Still open: Rovo once wrote a word in Bengali script ("counters") and broke a user link. This was a model glitch. Re-asking fixes it.
 5. ~~**Watch the logs** during that test.~~ Done; see item 4.
-6. **Rehearse the demo twice** with the 3-minute script [DEMO_3MIN.md](DEMO_3MIN.md). Create the Confluence decision well in advance, because auto-capture takes about a minute.
+6. **Rehearse the demo twice** with the pitch script [DEMO_PITCH.md](DEMO_3MIN.md). Create the Confluence decision well in advance, because auto-capture takes about a minute.
 
 ## 2. Should do if time allows
 7. **Run the live Rovo checklist:** `eval/live-rovo-checklist.md`, 15 messages. Fill in the Y/N columns. It checks how Rovo itself answers, which the automated eval can't.

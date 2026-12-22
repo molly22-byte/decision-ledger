@@ -24,6 +24,8 @@ import { readInvocationContext } from './invocationContext.js';
 import { conflictCheckResult, invalidInput, storageError } from './results.js';
 
 export async function checkConflict(payload, context) {
+  // Start time, so the log line can say how long the check took (ms).
+  const startedAt = Date.now();
   const check = validateConflictInput(payload);
   if (!check.ok) return invalidInput(check.errors);
   const { text, limit, scope: explicitScope } = check.value;
@@ -49,7 +51,7 @@ export async function checkConflict(payload, context) {
   const conflicts = outcome.judged.filter((j) => j.verdict === 'possible conflict').length;
   // Log counts only, never the user's text (it may be sensitive).
   console.log(
-    `[checkConflict] results=${outcome.judged.length} conflicts=${conflicts} hiddenNoAccess=${outcome.hiddenNoAccess} unverified=${outcome.unverified}`,
+    `[checkConflict] results=${outcome.judged.length} conflicts=${conflicts} hiddenNoAccess=${outcome.hiddenNoAccess} unverified=${outcome.unverified} ms=${Date.now() - startedAt}`,
   );
   return conflictCheckResult(outcome.judged, outcome);
 }

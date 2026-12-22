@@ -48,6 +48,8 @@ async function readIssueAsUser(issueKey) {
  * conflicts/related items: { id, title, rationale, decidedBy, decidedAt, sourceUrl, verdict, reason, replacedDecision? }
  */
 resolver.define('getConflicts', async ({ context }) => {
+  // Start time, so the log line can say how long the whole check took (ms).
+  const startedAt = Date.now();
   const issue = issueFromContext(context);
   const fields = await readIssueAsUser(issue.key);
   if (!fields) throw new Error('You do not have permission to view this issue.');
@@ -67,7 +69,7 @@ resolver.define('getConflicts', async ({ context }) => {
   );
   const items = outcome.judged.map(toConflictItem);
   // Counts only in logs, never issue text.
-  console.log(`[panel] issue=${issue.key} results=${items.length} hiddenNoAccess=${outcome.hiddenNoAccess} unverified=${outcome.unverified}`);
+  console.log(`[panel] issue=${issue.key} results=${items.length} hiddenNoAccess=${outcome.hiddenNoAccess} unverified=${outcome.unverified} ms=${Date.now() - startedAt}`);
   return {
     ...empty,
     conflicts: items.filter((i) => i.verdict === 'possible conflict'),
