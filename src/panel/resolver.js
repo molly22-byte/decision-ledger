@@ -53,7 +53,11 @@ resolver.define('getConflicts', async ({ context }) => {
   if (!fields) throw new Error('You do not have permission to view this issue.');
 
   const text = issueText(fields);
-  const empty = { issueKey: issue.key, conflicts: [], related: [], hiddenNoAccess: 0, unverified: 0, hiddenNotRelevant: 0 };
+  // issueText goes back to the panel so "Ask Decision Keeper why" can put the
+  // issue's own words in the Rovo prompt: the agent cannot read Jira issues,
+  // so with only the key it would guess what the issue is about.
+  // (The user can already see this issue, so returning its text is safe.)
+  const empty = { issueKey: issue.key, issueText: text, conflicts: [], related: [], hiddenNoAccess: 0, unverified: 0, hiddenNotRelevant: 0 };
   if (extractKeywords(text).length === 0) return empty; // nothing meaningful to search for
 
   const hidden = await getNotRelevant(issue.id);

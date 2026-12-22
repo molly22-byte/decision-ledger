@@ -36,6 +36,21 @@ function formatDate(iso) {
   return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
+// Longest issue text we put in the Rovo prompt (keeps the chat message readable).
+const PROMPT_TEXT_MAX = 600;
+
+/**
+ * The question sent to Decision Keeper. It includes the issue's own text,
+ * because the agent has no action that reads Jira issues: given only
+ * "CLSD-6" it would have to guess what the issue says.
+ */
+function rovoPrompt(data) {
+  const text = String(data?.issueText || '').replace(/\s+/g, ' ').trim();
+  const shortText = text.length > PROMPT_TEXT_MAX ? `${text.slice(0, PROMPT_TEXT_MAX)}…` : text;
+  if (!shortText) return `Does issue ${data.issueKey} conflict with any past decision? Explain why, with sources.`;
+  return `Does issue ${data.issueKey} conflict with any past decision? Explain why, with sources. The issue says: "${shortText}"`;
+}
+
 /** One decision: what, who, when, why, source, and the "Not relevant" button. */
 function DecisionCard({ item, onHide, hiding }) {
   const isConflict = item.verdict === 'possible conflict';
@@ -131,7 +146,7 @@ function App() {
     try {
       await rovo.open({
         ...AGENT,
-        prompt: `Does issue ${data.issueKey} conflict with any past decision? Explain why, with sources.`,
+        prompt: rovoPrompt(data),
       });
     } catch (err) {
       setActionError('Rovo is not available on this site.');
