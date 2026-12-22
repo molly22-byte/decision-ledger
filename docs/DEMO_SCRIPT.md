@@ -93,7 +93,7 @@ This is the live test from `docs/NEXT_STEPS.md` item 4. The main thing still unv
 
 ### B2. Ask Rovo why
 - [ ] **Do:** in the panel, click **Ask Decision Keeper why**.
-- **Expect:** the Rovo chat opens with the question *"Does issue DEMO-12 conflict with any past decision? Explain why, with sources."* already sent. Decision Keeper explains that moving chats to Slack conflicts with **No Slack for client chats**, and **links the Confluence page**.
+- **Expect:** the Rovo chat opens with the question *"Does issue DEMO-12 conflict with any past decision? Explain why, with sources. The issue says: \"Move client chats to Slack. Sales wants faster replies…\""* already sent. Decision Keeper explains that moving chats to Slack conflicts with **No Slack for client chats**, and **links the Confluence page**.
 - **Expect in the logs:** a line starting with `[checkConflict] results=… conflicts=1`
 - **If not:**
   - **"Rovo is not available on this site":** you are on the wrong site. Use one-atlas-phgc.
