@@ -21,7 +21,7 @@ Background: read [phase-3-report.md](phase-3-report.md) first (10 minutes). It e
    `npm test` should report 151 passing tests.
 
 ## 1. Must do before the demo (~1 hour)
-4. **Live test on the demo site (one-atlas-phgc)** using the demo script in the report. Check that:
+4. **Live test on the demo site (one-atlas-phgc)** using the step-by-step [DEMO_SCRIPT.md](DEMO_SCRIPT.md) (Part B). Check that:
    - the **Decision check** panel shows "Possible conflict" for the issue "Move client chats to Slack";
    - **Not relevant** is still remembered after a page refresh;
    - **Ask Decision Keeper why** opens Rovo, and Rovo cites the source;
