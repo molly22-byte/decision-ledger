@@ -1,7 +1,7 @@
 # Decision Ledger: demo script (about 4 minutes)
 
 Order: **Why we built it → Glimpse → Live demo → How it works → Testing → Impact → Limitations → Feedback → Close.**
-About 560 spoken words, roughly 4 minutes of talking plus 30 seconds of clicks. Stays under 5 minutes. **Bold** = what you do. Quotes = what you say.
+About 610 spoken words: roughly 4 minutes of talking plus 30 seconds of clicks, so about 4 minutes 30 seconds in total. **Bold** = what you do. Quotes = what you say.
 
 ## Before you start (not timed)
 - [ ] Browser has **Secure DNS (Google)** turned on.
@@ -13,20 +13,20 @@ About 560 spoken words, roughly 4 minutes of talking plus 30 seconds of clicks. 
 
 ---
 
-### 1. Why we built it (0:00–0:35)
+### 1. Why we built it (0:00–0:30)
 **Show:** Tab 1 (the Confluence page).
 
-> "During a project, a lot happens: brainstorming, new ideas, and debates between different ideas within the team. Ideas go back and forth, and decisions get made along the way. But over time, we often can't recall *what* we decided, or *why*.
+> "During a project, there's a lot of brainstorming, new ideas, and debate within the team. Ideas go back and forth, and decisions get made along the way. But over time, we often can't recall *what* we decided, or *why*.
 >
-> On top of that, decisions are spread across different tools: Confluence pages, Jira comments, chat. Finding and collecting them, for a report or for a new team member, takes a lot of time. And when someone can't find a decision, they may start work that goes against it. That's what motivated us to build Decision Ledger."
+> And decisions are spread across Confluence, Jira and chat, so collecting them for a report takes time. When someone can't find a decision, they may start work that goes against it. That's why we built Decision Ledger."
 
-### 2. A glimpse of the solution (0:35–0:50)
-> "Decision Ledger keeps a record of your team's decisions. It captures decisions automatically from Confluence and Jira, and when new work conflicts with one, it warns people right inside Jira, before the work starts."
+### 2. A glimpse of the solution (0:30–0:45)
+> "Decision Ledger captures decisions automatically from Confluence and Jira. When new work conflicts with one, it warns people inside Jira, before the work starts."
 
-### 3. Live demo (0:50–2:00)
+### 3. Live demo (0:45–2:05)
 **Do:** point at the decision on the page.
 
-> "Here the team decided: no Slack for client chats, because client data must stay in approved tools. I just wrote it on the page as normal. Decision Ledger captured it automatically: what was decided, who decided it, when, and why."
+> "Here the team decided: no Slack for client chats, because client data must stay in approved tools. I just wrote it on the page, and it was captured automatically, with who, when and why."
 
 **Do:** switch to Tab 2 (CLSD-6) and expand **Decision check**. Wait for the yellow card.
 
@@ -40,40 +40,34 @@ About 560 spoken words, roughly 4 minutes of talking plus 30 seconds of clicks. 
 
 > "And it avoids false alarms. This issue is on the same topic, but it follows the decision, so there's no warning."
 
-### 4. How it works (2:00–2:40)
+### 4. How it works (2:05–2:45)
 **Do:** go back to Tab 2 (leave the warning on screen).
 
-> "Under the hood, it's a Forge app, running entirely on Atlassian's cloud.
+> "It's a Forge app, running entirely on Atlassian's cloud.
 >
-> Decisions are not kept in a text file. Each decision is a **structured record** in Forge's managed database. It has more than 20 fields: title, rationale, who decided, date, status, source link, tags, and more. Records are **indexed** by project, by space and by date. So a search only reads the most recent records for that project, up to 500, and ranks them by matching keywords. It never scans everything.
+> Decisions aren't kept in a text file. Each one is a **structured record** in Forge's managed database, with more than 20 fields: title, rationale, who, when, status, source link, tags. Records are **indexed** by project, space and date, so a search reads at most 500 recent records for that project. It never scans everything. When a decision changes, the old one is marked as replaced and linked, so history is kept.
 >
-> When a decision changes, we keep its history. The old decision is marked as replaced and linked to the new one.
->
-> Capture runs in the background through Forge triggers and a queue. The conflict check uses clear rules: for example, a decision rules something out, and the new work proposes it. Every result has a reason. And it only shows decisions whose source the user has permission to open."
+> Capture runs in the background with Forge triggers and a queue. The conflict check uses clear rules, so every warning has a reason. And users only see decisions whose source they're allowed to open."
 
-### 5. Testing (2:40–3:05)
-> "We tested it carefully. There are **153 automated tests**, and we built an evaluation suite: **3 test projects** with **42 labelled decisions**, **51 trick messages** that look like decisions but aren't, and **60 test questions**.
->
-> In the conflict check, it caught **all 9 real conflicts** and raised **no false alarms on 18 harmless proposals**. A warning appears in about **[X] seconds**. We also ran a live test on a real Atlassian site, and all four checks passed."
+### 5. Testing (2:45–3:10)
+> "We tested it thoroughly: **153 automated tests**, plus an evaluation suite with **3 test projects**, **42 labelled decisions**, **51 trick messages** and **60 test questions**. The conflict check caught **all 9 real conflicts**, with **no false alarms on 18 harmless proposals**. A warning appears in about **[X] seconds**, and all four live checks passed on a real Atlassian site."
 
-### 6. Impact (3:05–3:25)
-> "The impact: mistakes are caught *before* work starts, not after rework. New joiners get the context without asking around. Every decision is in one place, so reporting doesn't mean digging through tools. And every warning links to its source, so people can trust it."
+### 6. Impact (3:10–3:25)
+> "The impact: mistakes caught *before* work starts, not after rework. New joiners get the context without asking around. And every decision is in one place, with its source."
 
-### 7. Limitations (3:25–3:55)
-> "We want to be honest about the limits.
-> - Auto-capture finds about **7 out of 10** decisions. It misses indirect wording like 'going with X'.
-> - The rules use keywords, not meaning, so a paraphrase can be missed.
-> - On the Rovo side: once, the agent wrote an English word in Bengali script in the middle of an answer, which also broke a link. Asking again fixed it.
-> - The agent can't read a Jira issue by its key, so our panel sends the issue text along with the question.
-> - And on one home network, the Jira panel stayed blank because the internet provider's DNS blocked Forge's content domain."
+### 7. Limitations (3:25–3:50)
+> "Some honest limits:
+> - Auto-capture finds about **7 in 10** decisions, and misses indirect wording like 'going with X'.
+> - The rules match keywords, not meaning.
+> - Rovo once wrote an English word in Bengali script and broke a link. Asking again fixed it.
+> - Rovo can't read a Jira issue from its key, so our panel sends the issue text along with the question."
 
-### 8. Feedback (3:55–4:20)
-> "Some feedback for the platform:
-> - Forge's managed database and UI Kit let us build a full app quickly, without running any servers. Thank you for that.
-> - Rovo isn't available on free developer sites. The demo site helped, but wider access would help students and hackathon teams.
-> - When a panel is blocked, the only hint is a 'handshake timeout' in the browser console. A clearer message would save hours.
-> - A Rovo agent opened from a Jira panel could receive the issue context automatically.
-> - And the Forge CLI login silently failed on the newest Node version. A clear error would help."
+### 8. Feedback (3:50–4:20)
+> "And some feedback:
+> - Forge storage and UI Kit let us build a full app with no servers to run. Thank you for that.
+> - Rovo isn't on free developer sites. Wider access would help students and hackathon teams.
+> - On one home network, our panel stayed blank because the provider's DNS blocked Forge's content domain. The only clue was a 'handshake timeout' in the browser console. A clearer message would save hours.
+> - And a Rovo agent opened from a Jira panel could get the issue context automatically."
 
 ### 9. Close (4:20–4:30)
 > "Decisions captured where they're made, warnings where the work happens. That's Decision Ledger. Thank you. We'd love your questions and feedback."
