@@ -21,16 +21,17 @@ Background: read [phase-3-report.md](phase-3-report.md) first (10 minutes). It e
    `npm test` should report 151 passing tests.
 
 ## 1. Must do before the demo (~1 hour)
-4. **Live test on the demo site (one-atlas-phgc)** using the step-by-step [DEMO_SCRIPT.md](DEMO_SCRIPT.md) (Part B). Check that:
-   - the **Decision check** panel shows "Possible conflict" for the issue "Move client chats to Slack";
-   - **Not relevant** is still remembered after a page refresh;
-   - **Ask Decision Keeper why** opens Rovo, and Rovo cites the source;
-   - the issue "Write client chat guidelines for Microsoft Teams" shows **no** conflict.
-5. **Watch the logs** during that test:
-   ```
-   forge logs -e development --since 15m
-   ```
-   Look for lines starting with `[panel]` and `[checkConflict]`. If the panel is empty or says decisions are hidden, the live permission check is failing. This is the main thing not yet verified (see "Part 3" in the report). Discuss before changing it.
+4. ~~**Live test on the demo site (one-atlas-phgc).**~~ **Done 22 Dec 2026: all 4 checks passed** (issue CLSD-6, [DEMO_SCRIPT.md](DEMO_SCRIPT.md) Part B):
+   - B1: the **Decision check** panel shows "Possible conflict: No Slack for client chats". This also confirms that the **live permission check works** in the panel: the decision is shown, not hidden;
+   - B2: **Ask Decision Keeper why** opens Rovo, which names the decision and cites the Confluence page;
+   - B3: **Not relevant** is still remembered after a page refresh;
+   - B4: "Write client chat guidelines for Microsoft Teams" shows **no** conflict.
+
+   Found and fixed during the test:
+   - **Blank panel:** the Reliance/Jio home DNS refuses `*.cdn.prod.atlassian-dev.net`. Fix: turn on browser **Secure DNS (Google)**. This is not an app bug.
+   - **Rovo guessed the issue:** "Ask Decision Keeper why" sent only the issue key, and the agent can't read Jira issues, so it found no conflict. It now sends the issue text too (commit `4265019`).
+   - Still open: Rovo once wrote a word in Bengali script ("counters") and broke a user link. This was a model glitch. Re-asking fixes it.
+5. ~~**Watch the logs** during that test.~~ Done; see item 4.
 6. **Rehearse the demo twice.** Create the Confluence decision well in advance, because auto-capture takes about a minute.
 
 ## 2. Should do if time allows

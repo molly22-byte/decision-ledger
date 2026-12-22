@@ -144,10 +144,7 @@ flowchart LR
 - **Panel is empty for the Slack issue:** check that the decision is *active* (ask Decision Keeper). If it is, the live permission check may be the cause. See Part 3.
 
 ## 6. Still to do
-1. Live check on the demo site:
-   - the panel works;
-   - the permission check works inside Rovo;
-   - the panel can check Confluence-page decisions from Jira.
+1. ~~Live check on the demo site.~~ **Done 22 Dec 2026, all passed:** the panel works; the panel checks a Confluence-page decision from Jira and shows it to a user who can view the page; Rovo explains the conflict and cites the source; "Not relevant" persists; and the compatible issue shows no conflict. See `docs/NEXT_STEPS.md` item 4 for the fixes made along the way.
 2. Run `eval/live-rovo-checklist.md` with Rovo.
 3. Fix the single-word "replaced decision" rule and re-test.
 4. Have a second person review the eval labels.
